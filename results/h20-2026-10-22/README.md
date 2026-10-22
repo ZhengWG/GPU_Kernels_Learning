@@ -71,11 +71,34 @@ cuobjdump --dump-sass build/gemm-resources.o
 
 [gemm-resources.txt](gemm-resources.txt)和[gemm-instructions.json](gemm-instructions.json)分别保存资源报告和反汇编摘要。
 
+## 第四批：Attention 前向
+
+```bash
+python3 tools/check_gpu.py --suite attention --output-dir results/h20-2026-10-22
+python3 tools/check_gpu.py --suite attention --sanitizer memcheck --output-dir results/h20-2026-10-22
+python3 tools/check_gpu.py --suite attention --sanitizer racecheck --output-dir results/h20-2026-10-22
+python3 tools/check_gpu.py --suite attention --sanitizer synccheck --output-dir results/h20-2026-10-22
+GKL_BASE_COMMIT=3027730 python3 -m kernels.attention.forward.benchmark --output results/h20-2026-10-22/attention.json
+python3 tools/profile_sdpa.py --output results/h20-2026-10-22/sdpa-dispatch.json
+```
+
+94 个测试及三种 Sanitizer 通过，对应 `attention-pytest`、`attention-memcheck`、`attention-racecheck`、`attention-synccheck` 的 JSON/TXT 文件。[attention.json](attention.json)保存 FP32/FP16 的分步、online、tiled 与 SDPA 比较；[sdpa-dispatch.json](sdpa-dispatch.json)确认本次库后端为 efficient 或 cuDNN，而非直接宣称上游 FlashAttention 已复现。支持范围和退步分析见[实验说明](../../kernels/attention/forward/README.md)。
+
 ## 如何解释时间
 
 CUDA Graph 在计时前捕获并预留所需输出/工作空间。CUDA Events 测量重放中的设备工作，除以调用次数，排除编译、分配、主机传输和 Python 提交。每图 32 次调用、每轮 10 次重放、7 轮交错执行各版本；所有样本与极值保留在 JSON 中。普通 Python 调用的端到端开销需要另外测量。
 
 重复数据可能命中缓存，逻辑流量除以时间不等于 HBM 实际带宽。Nsight 采集与正常计时分开；本次数据适用于记录的设备、输入与软件配置，不能当作整个型号的普遍性能保证。
+
+## 实际分析工具记录
+
+```bash
+ncu --kernel-name regex:add_direct --launch-count 1 --metrics gpu__time_duration.sum,dram__bytes_read.sum,dram__bytes_write.sum,sm__warps_active.avg.pct_of_peak_sustained_active --page raw --csv --log-file results/h20-2026-10-22/vector-ncu.csv ./build/cmake/vector_add 16777216
+nsys profile --trace=cuda,nvtx --sample=none --cpuctxsw=none --force-overwrite=true -o results/local/vector_add ./build/cmake/vector_add 1048583
+nsys stats --report cuda_gpu_kern_sum,cuda_gpu_mem_time_sum --format csv results/local/vector_add.nsys-rep
+```
+
+[Nsight Compute CSV](vector-ncu.csv)保存 16,777,216 元素 direct kernel 的实际计数器；[Nsight Systems 输出](vector-nsys.txt)保存百万元素独立程序的 kernel 与主机传输统计。后者单次 kernel 为 5.056 微秒，两次 H2D 合计约 707.714 微秒，一次 D2H 约 287.649 微秒，说明只报告 kernel 时间会漏掉大量传输成本。它包含分析器影响、一次调用和不同缓存条件，不用于替代预热后的 CUDA Graph 基准。
 
 ## 资源清理
 

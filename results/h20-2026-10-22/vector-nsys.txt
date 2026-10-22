@@ -1,0 +1,16 @@
+vector_add: 1048583 elements including tail passed
+Collecting data...
+Generating '/tmp/nsys-report-eb52.qdstrm'
+[1/1] [0%                          ] vector_add.nsys-rep[1/1] [0%                          ] vector_add.nsys-rep[1/1] [12%                         ] vector_add.nsys-rep[1/1] [===24%                      ] vector_add.nsys-rep[1/1] [====27%                     ] vector_add.nsys-rep[1/1] [=====31%                    ] vector_add.nsys-rep[1/1] [================69%         ] vector_add.nsys-rep[1/1] [================71%         ] vector_add.nsys-rep[1/1] [=================72%        ] vector_add.nsys-rep[1/1] [========================100%] vector_add.nsys-rep[1/1] [========================100%] vector_add.nsys-rep
+Generated:
+	/workspace/GPU_Kernels_Learning/results/local/vector_add.nsys-rep
+Generating SQLite file results/local/vector_add.sqlite from results/local/vector_add.nsys-rep
+Processing [results/local/vector_add.sqlite] with [/usr/local/cuda-13.0/NsightSystems-cli-2025.4.1/target-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+100.0,5056,1,5056.0,5056.0,5056,5056,0.0,"add_direct(const float *, const float *, float *, long)"
+
+Processing [results/local/vector_add.sqlite] with [/usr/local/cuda-13.0/NsightSystems-cli-2025.4.1/target-linux-x64/reports/cuda_gpu_mem_time_sum.py]... 
+Time (%),Total Time (ns),Count,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Operation
+71.1,707714,2,353857.0,353857.0,349185,358529,6607.2,[CUDA memcpy Host-to-Device]
+28.9,287649,1,287649.0,287649.0,287649,287649,0.0,[CUDA memcpy Device-to-Host]
+

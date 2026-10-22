@@ -59,7 +59,8 @@ def merge_normalized(states,dv):
     valid = [s for s in states if s is not None]
     if not valid:
         return [0.]*dv
-    logs = [m+math.log(l) for m,l,_ in valid]
+    base = max(m for m,_,_ in valid)
+    logs = [(m-base)+math.log(l) for m,l,_ in valid]
     weights = [math.exp(x-max(logs)) for x in logs]
     return [math.fsum(w*u[c]/l for w,(_,l,u) in zip(weights,valid))/math.fsum(weights)
             for c in range(dv)]
@@ -156,6 +157,9 @@ def main():
             state = merge(state,part)
         close(finish(state,1),[8.])
     assert (2+10)/2 != 8
+    large = [summarize([1e20]*3,[[0.]]*3,[True]*3,1),
+             summarize([1e20],[[4.]],[True],1)]
+    close(merge_normalized(large,1),[1.])
     print(f'Split attention: {split_checks} order/shape/mask checks and hand example passed.')
 
     page_checks = 0

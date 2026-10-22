@@ -44,7 +44,8 @@ python3 tools/check_classic_operators.py
 ## 实际 GPU 工具
 
 - [probe_gpu.py](probe_gpu.py)：编译 [device_info.cu](device_info.cu)，记录设备资源、UUID、驱动、Toolkit、Python 包及实际占用快照。
-- [check_gpu.py](check_gpu.py)：运行 GPU pytest，支持 `--suite basics/classic/gemm` 和 `--sanitizer memcheck/racecheck/synccheck`，将命令、退出码与输出保存到 `--output-dir`。没有可用 CUDA 时明确失败。
+- [check_gpu.py](check_gpu.py)：运行 GPU pytest，支持 `--suite basics/classic/gemm/attention/all` 和 `--sanitizer memcheck/racecheck/synccheck`，将命令、退出码与输出保存到 `--output-dir`。没有可用 CUDA 时明确失败。
+- [profile_sdpa.py](profile_sdpa.py)：对计时中的 Attention 输入记录 PyTorch operator 分派，区分 efficient/cuDNN 等实际路径，不把采集时间当作正常 kernel 延迟。
 - [common/gpu.py](../common/gpu.py)：CUDA C++ 编译缓存、当前 stream 传递、CUDA Graph 计时和 JSON 原始结果。
 
 运行命令和已验证环境见[快速开始](../docs/setup/README.md)。GPU 检查需要 GPU 版 PyTorch、pytest、CUDA Toolkit 和主机 C++ 编译器；它们不属于 `check_all.py` 的标准库依赖。

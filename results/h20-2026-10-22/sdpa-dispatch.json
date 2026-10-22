@@ -1,0 +1,126 @@
+{
+  "torch": "2.14.1+cu130",
+  "method": "CPU operator dispatch events; not kernel timings",
+  "cases": [
+    {
+      "dtype": "torch.float32",
+      "shape_hq_hkv_lq_lk": [
+        4,
+        4,
+        64,
+        64
+      ],
+      "causal": false,
+      "attention_operators": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::_efficient_attention_forward"
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "shape_hq_hkv_lq_lk": [
+        4,
+        2,
+        129,
+        131
+      ],
+      "causal": true,
+      "attention_operators": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::_efficient_attention_forward"
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "shape_hq_hkv_lq_lk": [
+        8,
+        2,
+        1,
+        1024
+      ],
+      "causal": true,
+      "attention_operators": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::_efficient_attention_forward"
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "shape_hq_hkv_lq_lk": [
+        4,
+        4,
+        256,
+        256
+      ],
+      "causal": true,
+      "attention_operators": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_efficient_attention",
+        "aten::_efficient_attention_forward"
+      ]
+    },
+    {
+      "dtype": "torch.float16",
+      "shape_hq_hkv_lq_lk": [
+        4,
+        4,
+        64,
+        64
+      ],
+      "causal": false,
+      "attention_operators": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_cudnn_attention",
+        "aten::_cudnn_attention_forward"
+      ]
+    },
+    {
+      "dtype": "torch.float16",
+      "shape_hq_hkv_lq_lk": [
+        4,
+        2,
+        129,
+        131
+      ],
+      "causal": true,
+      "attention_operators": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_cudnn_attention",
+        "aten::_cudnn_attention_forward"
+      ]
+    },
+    {
+      "dtype": "torch.float16",
+      "shape_hq_hkv_lq_lk": [
+        8,
+        2,
+        1,
+        1024
+      ],
+      "causal": true,
+      "attention_operators": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_cudnn_attention",
+        "aten::_cudnn_attention_forward"
+      ]
+    },
+    {
+      "dtype": "torch.float16",
+      "shape_hq_hkv_lq_lk": [
+        4,
+        4,
+        256,
+        256
+      ],
+      "causal": true,
+      "attention_operators": [
+        "aten::scaled_dot_product_attention",
+        "aten::_scaled_dot_product_cudnn_attention",
+        "aten::_cudnn_attention_forward"
+      ]
+    }
+  ]
+}

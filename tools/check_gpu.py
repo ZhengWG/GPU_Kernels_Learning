@@ -15,6 +15,7 @@ SUITES = {
     "basics": "kernels/basics/vector_add",
     "classic": "kernels/operators/classic",
     "gemm": "kernels/gemm/stages",
+    "attention": "kernels/attention/forward",
 }
 
 
