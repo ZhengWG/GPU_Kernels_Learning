@@ -1,6 +1,6 @@
 # 学习路线
 
-状态：约定范围的理论课程 v1 已补齐，详见 [理论完成清单](theory-completion.md)。当前没有实际 GPU 环境，CUDA 实现与性能验证后续开展。
+状态：理论课程 v1 已提供，详见[理论完成清单](theory-completion.md)。首个 H20 CUDA 实验已完成，见[快速开始](setup/README.md)；后续实现与性能验证分批推进。
 
 先读 [背景知识入口](prerequisites/README.md)：C++、张量布局、算子数学、浮点数、线程执行、存储、同步、性能判断与编译流程。来源见 [资料导航](references.md)。
 

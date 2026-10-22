@@ -4,7 +4,7 @@
 
 面向会基本 Python、没有写过 GPU 算子、对 C++ 不熟悉的同学。通过图解、完整代码和可复现实验，学习数据如何移动、线程如何分工，以及代码为什么变快。
 
-> 当前状态：约定范围的理论课程 v1 已补齐，包含图解、练习答案、Python 验证和固定版本源码阅读，见 [完成清单](docs/theory-completion.md)。当前没有实际 GPU 环境；完整 CUDA 实验、交互演示和 GPU 实测结果尚未提供。
+> 当前状态：理论课程 v1 已提供，见[完成清单](docs/theory-completion.md)。首个 [vector add CUDA 实验](kernels/basics/vector_add/README.md) 已在实际 H20 完成编译、正确性、内存检查和计时，见[实测记录](results/h20-2026-10-22/README.md)。其余 GPU 实验与交互演示继续分批补充。
 
 ## 学完能做什么
 
@@ -80,7 +80,7 @@ python3 tools/check_all.py
 
 | 范围 | 计划内容 | 当前状态 |
 | --- | --- | --- |
-| H20 主线 | 基础算子、GEMM、Attention、数据搬运与计算重叠 | 待实现、待实际设备验证 |
+| H20 主线 | 基础算子、GEMM、Attention、数据搬运与计算重叠 | vector add 已验证，其余分批实施 |
 | B 系列扩展 | 对应硬件能力、实现差异与上游案例 | 待选定具体型号、待验证 |
 | 无 GPU 学习 | 图解、自测、Python 数学检查 | 理论 v1 已提供；浏览器交互演示待补 |
 
@@ -92,11 +92,11 @@ python3 tools/check_all.py
 - **对照实现：Triton。** 选择代表性算子，不要求每个实验维护多个后端。
 - **构建与分析：CMake、CUDA Events、Compute Sanitizer、Nsight。** 按学习阶段逐步介绍。
 
-版本将在实际 H20 环境验证后锁定；上游案例使用独立环境，避免增加入门实验的安装负担。见 [环境配置](docs/setup/README.md) 和 [软件栈说明](docs/software-stack/README.md)。
+首批 H20 环境已记录镜像摘要及实际软件版本；上游案例继续使用独立环境。见[环境配置与快速开始](docs/setup/README.md)和[软件栈说明](docs/software-stack/README.md)。
 
 ## 章节与实验计划
 
-理论课程已提供；以下完整 GPU 实验仍在 **规划中**，目录存在不代表代码已经实现。
+理论课程已提供；GPU 实验按目录标记各自的代码、正确性与实测状态，当前从 vector add 开始。目录存在不代表所有规划版本已经实现。
 
 | 顺序 | 章节 | 核心问题 | 入口 |
 | --- | --- | --- | --- |
@@ -195,8 +195,8 @@ GPU_Kernels_Learning/
 - [x] 补齐资源预算、转置、归一化与融合的逐步推导和 CPU 验证。
 - [x] 完成 vector add 图解、GEMM 调度、进阶 Attention 与 Hopper/SM100 理论。
 - [x] 补齐源码逐段对照、练习答案与统一 CPU 检查。
-- [ ] GPU 可用后补齐 vector add CUDA 实现、验证与计时。
-- [ ] 在实际 H20 上验证环境，记录设备参数。
+- [x] 补齐 vector add CUDA 实现、验证与计时。
+- [x] 在实际 H20 上验证首批环境，记录设备参数。
 - [ ] 完成转置、归约和 Softmax 基础实验。
 - [ ] 完成 GEMM 优化链与 Attention 的 GPU 实验。
 - [ ] 完成经典算子 GPU 实验、上游性能复现和 B 系列设备验证。

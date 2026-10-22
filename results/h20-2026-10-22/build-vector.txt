@@ -1,0 +1,18 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- The CUDA compiler identification is NVIDIA 13.0.48 with host compiler GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /usr/local/cuda/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Configuring done (5.7s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/GPU_Kernels_Learning/build/cmake
+[ 50%] Building CUDA object CMakeFiles/vector_add.dir/kernels/basics/vector_add/vector_add.cu.o
+[100%] Linking CUDA executable vector_add
+[100%] Built target vector_add

@@ -12,7 +12,7 @@ python3 tools/check_theory.py
 
 使用固定随机种子，覆盖不整齐的分块、大分数、重复分数、部分屏蔽和整行屏蔽。教学输入限定为有限数值、非空且尺寸匹配的矩阵；整行屏蔽约定输出零。
 
-该脚本在 CPU 上运行，不模拟线程、缓存和同步，也不测量 GPU 性能。设备检测、GPU 批量验证和计时工具待实际环境可用后提供。
+该脚本在 CPU 上运行，不模拟线程、缓存和同步，也不测量 GPU 性能。实际 GPU 工具与 CPU 入口分开，见文末。
 
 [check_patterns.py](check_patterns.py) 检查线程编号、转置、分块前缀和、RoPE 和整数缩放：`python3 tools/check_patterns.py`。它不是 FP8 模拟器。
 
@@ -40,3 +40,11 @@ python3 tools/check_classic_operators.py
 [check_pipeline_protocol.py](check_pipeline_protocol.py)：抽象缓冲区交接与错误顺序、TMEM 列预算；不模拟 PTX 或 CUDA 内存可见性。
 
 [check_source_links.py](check_source_links.py)：离线检查案例链接的提交号与路径。若本地有对应上游文件，运行 `python3 tools/check_source_links.py --checkout-root /path/to/checkouts` 进一步核对文件摘要和行号范围；子目录名须为 DeepGEMM、flash-attention、SOLAR、kda、KDA-Pilot。
+
+## 实际 GPU 工具
+
+- [probe_gpu.py](probe_gpu.py)：编译 [device_info.cu](device_info.cu)，记录设备资源、UUID、驱动、Toolkit、Python 包及实际占用快照。
+- [check_gpu.py](check_gpu.py)：运行 GPU pytest，支持 `--suite basics` 和 `--sanitizer memcheck/racecheck/synccheck`，将命令、退出码与输出保存到 `--output-dir`。没有可用 CUDA 时明确失败。
+- [common/gpu.py](../common/gpu.py)：CUDA C++ 编译缓存、当前 stream 传递、CUDA Graph 计时和 JSON 原始结果。
+
+运行命令和已验证环境见[快速开始](../docs/setup/README.md)。GPU 检查需要 GPU 版 PyTorch、pytest、CUDA Toolkit 和主机 C++ 编译器；它们不属于 `check_all.py` 的标准库依赖。

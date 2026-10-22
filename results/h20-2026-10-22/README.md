@@ -1,0 +1,62 @@
+# H20 实测记录：2026-10-22
+
+本目录保存课程首次实际 GPU 验证。环境、命令、原始样本与结论一起提交；没有将 CPU 教学检查计为 CUDA 验证。
+
+## 环境与资源
+
+| 项目 | 本次记录 |
+| --- | --- |
+| GPU | NVIDIA H20，计算能力 9.0，78 SM |
+| 设备 UUID | GPU-d4dfec14-42a9-c995-53c7-2348fa6009b1 |
+| 设备内存 | CUDA 查询 102,096,961,536 字节；nvidia-smi 显示 97,871 MiB |
+| context / namespace | default / aicloud |
+| 节点 | gpulingjun010013003163.et117，10.13.3.163 |
+| Model / ModelDeployStrategy | debug-pengyu-kernels-1022 |
+| Pod / 容器 | debug-pengyu-kernels-1022-4054-default-0 / main |
+| 资源模式 | borrow，1 张 GPU；card-num=0，nvidia.com/H20=0，按 UUID 限制可见设备 |
+| CPU / 内存 / 临时磁盘 | 8 核 / 32 GiB / 30 GiB |
+| 镜像 | acr-sh-ant-registry-vpc.cn-shanghai.cr.aliyuncs.com/sglang/deepep-base:2d840b26-20261008145719 |
+| 实际镜像摘要 | sha256:3d76f74bb16d0b385530c59dc3a757c2df01b31021f60f270d90726cc541bd65 |
+| 创建后的状态 | 0/1 Running，exec 成功；sleep 模式没有提供业务健康端点 |
+
+创建前从节点 Pod 环境变量中核对固定 UUID 借卡配置，并检查设备显存和计算进程。所选卡为 4 MiB、无计算进程；见[环境快照](environment.json)。同节点其他卡有任务，调度账面不能代表实际可用卡数。实验不承诺长期独占；计时期间未人为锁定频率或修改功率限制。
+
+软件和实际设备参数由 [probe_gpu.py](../../tools/probe_gpu.py) 与 CUDA Runtime 查询取得。快照分别记录 Toolkit、PyTorch CUDA 构建版本和驱动，不能只凭其中一个数字判断兼容性。
+
+## 首批实验与命令
+
+工作目录为 `/workspace/GPU_Kernels_Learning`。代码从本地传入本次 Pod 的独立 emptyDir；未写参考 Pod、他人模型目录或共享 NAS。
+
+```bash
+python3 tools/probe_gpu.py --output results/h20-2026-10-22/environment.json
+python3 tools/check_gpu.py --suite basics --output-dir results/h20-2026-10-22
+cmake -S . -B build/cmake -DCMAKE_CUDA_ARCHITECTURES=90 -DCMAKE_BUILD_TYPE=Release
+cmake --build build/cmake -j4
+./build/cmake/vector_add 1000
+compute-sanitizer --tool memcheck --error-exitcode 1 ./build/cmake/vector_add 1048583
+GKL_BASE_COMMIT=3a04252 python3 -m kernels.basics.vector_add.benchmark --output results/h20-2026-10-22/vector_add.json
+```
+
+- [vector_add.json](vector_add.json)：7 轮原始计时、A/A 对照、输入尺寸、精度、代码基础提交和逐文件 SHA-256。
+- [build-vector.txt](build-vector.txt)：CMake 编译记录。
+- [vector-memcheck.txt](vector-memcheck.txt)：百万元素尾部检查，0 个内存错误。
+
+基础提交号标识此次开发起点；尚未提交的实际实现由 JSON 中的源码摘要标识。后续分批提交保留各次测试命令和结果，避免用某个提交名替代正在执行的源码版本。
+
+## 如何解释时间
+
+CUDA Graph 在计时前捕获并预留所需输出/工作空间。CUDA Events 测量重放中的设备工作，除以调用次数，排除编译、分配、主机传输和 Python 提交。每图 32 次调用、每轮 10 次重放、7 轮交错执行各版本；所有样本与极值保留在 JSON 中。普通 Python 调用的端到端开销需要另外测量。
+
+重复数据可能命中缓存，逻辑流量除以时间不等于 HBM 实际带宽。Nsight 采集与正常计时分开；本次数据适用于记录的设备、输入与软件配置，不能当作整个型号的普遍性能保证。
+
+## 资源清理
+
+仅本次创建的对象可使用以下命令清理，mds 为集群级对象：
+
+```bash
+kubectl --request-timeout=60s -n aicloud delete model debug-pengyu-kernels-1022
+kubectl --request-timeout=60s delete mds debug-pengyu-kernels-1022
+kubectl --request-timeout=60s -n aicloud get pods -l model.infernex.io/modeldeploystrategy=debug-pengyu-kernels-1022
+```
+
+最终清理状态在本次实验结束后记录。
