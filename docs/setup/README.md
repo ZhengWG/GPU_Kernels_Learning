@@ -2,7 +2,7 @@
 
 状态：2026-10-22 已在实际 H20 容器完成编译、Python 调用、正确性、计时及内存检查；全新主机安装流程仍待验证。
 
-Mac 可作为编辑与远程连接端；以下命令在 Linux NVIDIA GPU 容器中运行。已测软件为 Python 3.12.3、PyTorch 2.14.1+cu130、CUDA Toolkit 13.0.48、驱动 570.124.06、pytest 9.1.1，GPU 编译目标为 sm_90。完整查询结果见[环境快照](../../results/h20-2026-10-22/environment.json)。
+Mac 可作为编辑与远程连接端；以下命令在 Linux NVIDIA GPU 容器中运行。已测软件为 Python 3.12.3、PyTorch 2.14.1+cu130、CUDA Toolkit 13.0.48、GCC 13.3.0、驱动 570.124.06、pytest 9.1.1，GPU 编译目标为 sm_90。完整查询结果见[环境快照](../../results/h20-2026-10-22/environment.json)，主机编译器见[CMake 记录](../../results/h20-2026-10-22/build-vector.txt)。
 
 ## 最短运行路径
 
@@ -18,6 +18,8 @@ python3 -m kernels.basics.vector_add.benchmark --output results/local/vector_add
 需要可用的 CUDA 驱动、GPU 版 PyTorch、nvcc、g++ 和 pytest。共享库使用 CUDA C ABI 与标准库 ctypes，不需要安装 ninja 或 PyTorch C++ 头文件。首次编译会写入 `build/`；CUDA Graph 基准排除编译和输入准备。
 
 纯 C++ 路径和 CMake 构建命令见[首个实验](../../kernels/basics/vector_add/README.md)。CPU 理论检查仍使用 `python3 tools/check_all.py`，不自动触发 GPU 实验。
+
+全部首批实验使用 `python3 tools/check_gpu.py --suite all`；当前共 220 个测试。各实验说明分别提供 benchmark 和 Sanitizer 命令。GPU Python 实验使用 Python 3.10+ 语法，实测环境为 3.12.3；CPU 理论检查保持 Python 3.8+。
 
 ## 本次容器与复现边界
 

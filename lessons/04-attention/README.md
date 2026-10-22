@@ -1,6 +1,6 @@
 # 04 Attention
 
-状态：课程理论 v1 已提供；完整 CUDA 实现和 GPU 性能待验证。
+状态：理论 v1 和[三阶段前向 CUDA 实验](../../kernels/attention/forward/README.md)已提供，完成 H20 验证与 SDPA 对照。GPU 反向、分页和 Hopper/SM100 特化等仍待扩展。
 
 1. [逐块 Softmax](01-online-softmax.md)：最大值变化时修正旧分母。
 2. [分块融合 Attention](02-tiled-attention.md)：维护加权和，省去完整分数矩阵的存储。

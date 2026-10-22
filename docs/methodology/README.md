@@ -2,6 +2,8 @@
 
 状态：规范已建立，首批 GPU 编译、测试和计时工具已提供；见[工具入口](../../tools/README.md)。
 
+实际阅读示例见[H20 的测量与分析](h20-worked-profile.md)，从已保存的 JSON、资源报告和 Nsight 记录解释收益与退步。
+
 ## 实验目录
 
 每个实验包含 README、完整实现、独立 reference、正确性测试、计时脚本和输入配置。图放在 figures/，可选交互演示放在 interactive/；有实测之后再写性能分析。

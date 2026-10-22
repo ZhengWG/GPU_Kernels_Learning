@@ -60,6 +60,22 @@ python3 tools/check_all.py
 
 统一入口运行数学、索引、资源、抽象协议、源码链接与文档检查，不执行 GPU 代码或输出性能成绩。各脚本范围见 [工具说明](tools/README.md)。
 
+## 在 GPU 上开始实验
+
+已验证环境为 NVIDIA H20、CUDA 13.0、Python 3.12 和 PyTorch 2.14.1+cu130；配置与复现边界见[环境说明](docs/setup/README.md)。在仓库根目录运行：
+
+```bash
+python3 tools/probe_gpu.py --output results/local/environment.json
+python3 -m kernels.basics.vector_add.run
+python3 tools/check_gpu.py --suite all
+```
+
+首批四组实验共 220 个 GPU 测试通过，各实验另附 Sanitizer、计时、参考精度与支持范围。
+
+![H20 实际测量：向量相加、转置、GEMM 与 Attention](results/h20-2026-10-22/figures/overview.svg)
+
+图为固定输入、预热后 CUDA Graph 重放的设备时间，包含更慢的版本；原始样本、编译资源、Nsight 记录和全部命令见[2026-10-22 实测报告](results/h20-2026-10-22/README.md)。普通 Python 调用、主机传输与冷缓存性能需另行测量。
+
 ## 如何学习一节课
 
 每节课围绕一个主要问题展开：

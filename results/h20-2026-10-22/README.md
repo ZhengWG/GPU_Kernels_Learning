@@ -2,6 +2,10 @@
 
 本目录保存课程首次实际 GPU 验证。环境、命令、原始样本与结论一起提交；没有将 CPU 教学检查计为 CUDA 验证。
 
+![实际测量概览](figures/overview.svg)
+
+[读图与报告分析](../../docs/methodology/h20-worked-profile.md)解释各面板、库基线和测量口径。[绘图输入摘要](figures/overview.json)对应四份原始 JSON，误差线为最小/最大值。
+
 ## 环境与资源
 
 | 项目 | 本次记录 |
@@ -34,14 +38,14 @@ cmake -S . -B build/cmake -DCMAKE_CUDA_ARCHITECTURES=90 -DCMAKE_BUILD_TYPE=Relea
 cmake --build build/cmake -j4
 ./build/cmake/vector_add 1000
 compute-sanitizer --tool memcheck --error-exitcode 1 ./build/cmake/vector_add 1048583
-GKL_BASE_COMMIT=3a04252 python3 -m kernels.basics.vector_add.benchmark --output results/h20-2026-10-22/vector_add.json
+GKL_BASE_COMMIT=fe78368 python3 -m kernels.basics.vector_add.benchmark --output results/h20-2026-10-22/vector_add.json
 ```
 
 - [vector_add.json](vector_add.json)：7 轮原始计时、A/A 对照、输入尺寸、精度、代码基础提交和逐文件 SHA-256。
 - [build-vector.txt](build-vector.txt)：CMake 编译记录。
 - [vector-memcheck.txt](vector-memcheck.txt)：百万元素尾部检查，0 个内存错误。
 
-基础提交号标识此次开发起点；尚未提交的实际实现由 JSON 中的源码摘要标识。后续分批提交保留各次测试命令和结果，避免用某个提交名替代正在执行的源码版本。
+基础提交号标识一次运行的开发起点；尚未提交的实际实现由 JSON 中的源码摘要标识。首次分批开发从 3a04252 开始，最终四份基准以 fe78368 为基础重新运行，过滤传输中的隐藏归档元数据，28 项源码摘要全部与最终实验文件相符。历史各次结果保留在对应 Git 提交中，不把提交名代替实际源码版本。
 
 ## 第二批：经典算子
 
@@ -50,7 +54,7 @@ python3 tools/check_gpu.py --suite classic --output-dir results/h20-2026-10-22
 python3 tools/check_gpu.py --suite classic --sanitizer memcheck --output-dir results/h20-2026-10-22
 python3 tools/check_gpu.py --suite classic --sanitizer racecheck --output-dir results/h20-2026-10-22
 python3 tools/check_gpu.py --suite classic --sanitizer synccheck --output-dir results/h20-2026-10-22
-GKL_BASE_COMMIT=6a166e6 python3 -m kernels.operators.classic.benchmark --output results/h20-2026-10-22/classic.json
+GKL_BASE_COMMIT=fe78368 python3 -m kernels.operators.classic.benchmark --output results/h20-2026-10-22/classic.json
 ```
 
 54 个测试通过，三种 Sanitizer 均无错误或竞争报告。各次命令、退出码和输出分别存于 `classic-pytest`、`classic-memcheck`、`classic-racecheck`、`classic-synccheck` 的 JSON/TXT 文件；[classic.json](classic.json) 保存完整计时。[实验说明](../../kernels/operators/classic/README.md)解释支持范围、参考精度和各版本的取舍。
@@ -64,7 +68,7 @@ python3 tools/check_gpu.py --suite gemm --output-dir results/h20-2026-10-22
 python3 tools/check_gpu.py --suite gemm --sanitizer memcheck --output-dir results/h20-2026-10-22
 python3 tools/check_gpu.py --suite gemm --sanitizer racecheck --output-dir results/h20-2026-10-22
 python3 tools/check_gpu.py --suite gemm --sanitizer synccheck --output-dir results/h20-2026-10-22
-GKL_BASE_COMMIT=6a166e6 python3 -m kernels.gemm.stages.benchmark --output results/h20-2026-10-22/gemm.json
+GKL_BASE_COMMIT=fe78368 python3 -m kernels.gemm.stages.benchmark --output results/h20-2026-10-22/gemm.json
 nvcc -std=c++17 -O3 -lineinfo -arch=sm_90 -I . -c kernels/gemm/stages/gemm.cu --ptxas-options=-v -o build/gemm-resources.o
 cuobjdump --dump-sass build/gemm-resources.o
 ```
@@ -78,7 +82,7 @@ python3 tools/check_gpu.py --suite attention --output-dir results/h20-2026-10-22
 python3 tools/check_gpu.py --suite attention --sanitizer memcheck --output-dir results/h20-2026-10-22
 python3 tools/check_gpu.py --suite attention --sanitizer racecheck --output-dir results/h20-2026-10-22
 python3 tools/check_gpu.py --suite attention --sanitizer synccheck --output-dir results/h20-2026-10-22
-GKL_BASE_COMMIT=3027730 python3 -m kernels.attention.forward.benchmark --output results/h20-2026-10-22/attention.json
+GKL_BASE_COMMIT=fe78368 python3 -m kernels.attention.forward.benchmark --output results/h20-2026-10-22/attention.json
 python3 tools/profile_sdpa.py --output results/h20-2026-10-22/sdpa-dispatch.json
 ```
 
@@ -110,4 +114,6 @@ kubectl --request-timeout=60s delete mds debug-pengyu-kernels-1022
 kubectl --request-timeout=60s -n aicloud get pods -l model.infernex.io/modeldeploystrategy=debug-pengyu-kernels-1022
 ```
 
-最终清理状态在本次实验结束后记录。
+结束前的[环境快照](environment-after.json)确认所选卡回到 4 MiB、无计算进程。四组汇总运行共 220 个测试通过，见[汇总日志](all-pytest.txt)和[执行命令](all-pytest.json)；vector add 的完整 21 项测试另经 [memcheck](basics-memcheck.txt)，覆盖两个版本而不限于 C++ 示例的 direct。
+
+本次 Model、ModelDeployStrategy 和 Pod 已清理，回查匹配 Pod 数为 0。[执行与清理记录](execution.json)保存对象 UID、实际命令、退出码和完成时间；删除前逐一确认 UID 与本次创建的资源一致。

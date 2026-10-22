@@ -48,15 +48,15 @@ python3 -m kernels.operators.classic.benchmark --output results/local/classic.js
 
 | 算子与输入 | 教学版本 | 对照版本 | 时间 |
 | --- | --- | --- | --- |
-| 转置 1024×1024 | direct / shared / padded | torch.copy_(x.T) | 16.811 / 9.347 / 2.689 / 9.457 |
-| 转置 4096×4096 | direct / shared / padded | torch.copy_(x.T) | 261.650 / 137.167 / 48.134 / 132.019 |
-| 求和 1024×1024 | serial / block | torch.sum | 26.653 / 3.414 / 3.306 |
-| Softmax 1024×1024 | block | torch.softmax | 7.108 / 5.130 |
-| RMSNorm 1024×1024 | block | F.rms_norm | 5.238 / 4.538 |
-| 残差 RMSNorm 1024×1024 | fused_recompute | torch.add + 同一 CUDA RMSNorm | 5.658 / 7.713 |
-| bias + ReLU 1024×1024 | fused | torch.add + clamp_min | 4.383 / 6.820 |
-| 扫描 1024×255 | block | torch.cumsum | 3.432 / 8.271 |
-| RoPE 4096×128 | fused | 显式 PyTorch 逐元素组合 | 2.430 / 11.314 |
+| 转置 1024×1024 | direct / shared / padded | torch.copy_(x.T) | 16.801 / 9.341 / 2.686 / 9.452 |
+| 转置 4096×4096 | direct / shared / padded | torch.copy_(x.T) | 261.615 / 137.202 / 48.134 / 132.037 |
+| 求和 1024×1024 | serial / block | torch.sum | 26.654 / 3.412 / 3.303 |
+| Softmax 1024×1024 | block | torch.softmax | 7.113 / 5.139 |
+| RMSNorm 1024×1024 | block | F.rms_norm | 5.243 / 4.548 |
+| 残差 RMSNorm 1024×1024 | fused_recompute | torch.add + 同一 CUDA RMSNorm | 5.653 / 7.698 |
+| bias + ReLU 1024×1024 | fused | torch.add + clamp_min | 4.388 / 6.823 |
+| 扫描 1024×255 | block | torch.cumsum | 3.437 / 8.282 |
+| RoPE 4096×128 | fused | 显式 PyTorch 逐元素组合 | 2.429 / 11.311 |
 
 共享块加一列在本次转置输入上有明显收益；求和接近 PyTorch，而 Softmax 和中等行宽 RMSNorm 更慢，说明融合或手写代码不保证胜过成熟实现。LayerNorm、RMSNorm 同时保留 functional、native out 或显式组合基线，不能把“胜过多 kernel 组合”写成“胜过最佳融合库”。INT8 量化目前保存自身计时和独立正确性检查，未提供优化库对照或量化 GEMM 的端到端结论。
 

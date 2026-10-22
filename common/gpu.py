@@ -33,7 +33,9 @@ def library(relative_source, extra_flags=()):
             "nvcc is required; install the CUDA Toolkit, not just its driver"
         )
     version = subprocess.check_output([compiler, "--version"], text=True)
-    headers = sorted((ROOT / "common").glob("*.cuh"))
+    headers = sorted(
+        p for p in (ROOT / "common").glob("*.cuh") if not p.name.startswith(".")
+    )
     contents = source.read_bytes() + b"".join(p.read_bytes() for p in headers)
     key = hashlib.sha256(
         contents + repr((version, architecture, extra_flags)).encode()
@@ -160,7 +162,7 @@ def write_report(path, cases, **metadata):
     for source in LOADED_SOURCES:
         inputs.add(source)
         inputs.update(source.parent.glob("*.py"))
-    inputs = sorted(inputs)
+    inputs = sorted(p for p in inputs if not p.name.startswith("."))
     report = {
         "command": [sys.executable, *sys.argv],
         "base_commit": os.environ.get("GKL_BASE_COMMIT"),

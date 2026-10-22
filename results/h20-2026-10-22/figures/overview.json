@@ -1,0 +1,9 @@
+{
+  "matplotlib": "3.11.2",
+  "inputs": {
+    "vector_add.json": "9d7ee420adff5096ec6cf8fd17359f440fb21f427b54c27de2c5bb5536ae7794",
+    "classic.json": "7d99fe4336ed89b626d276c594de647be6878ecf82fc3b21f90248909abfc890",
+    "gemm.json": "0d013e515f59f73256851b5f635e0fc1134c71ed9b89f955b386d1f0a4cba7d9",
+    "attention.json": "81baccfc957ec9203d05940c8aa793adc47c395ba6a1f26a586a01b69ffb0170"
+  }
+}

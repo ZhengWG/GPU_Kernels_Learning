@@ -25,7 +25,7 @@
 8. 完成 [资源预算](hardware/resource-budget.md) 与 [经典算子逐步推导](../lessons/02-hardware-and-profiling/README.md)，运行两份配套 CPU 检查。
 9. 阅读进阶 Attention 的变长/分页、跨块合并、掩码与 GQA 反向。
 10. 完成 Hopper/SM100 机制和架构源码阅读题，对照综合作业示例，运行 `python3 tools/check_all.py`。
-11. GPU 可用后再锁定环境、实现并测量。
+11. 进入[已验证的 H20 实验](setup/README.md)，对照各版代码、独立参考、原始计时和分析工具记录；其他设备重新核对环境后运行。
 
 CPU 检查不能发现 CUDA 读写冲突，也不验证吞吐量；理论完成与 GPU 验证分别记录。
 
@@ -35,4 +35,4 @@ H20 为实际验证主线。B 系列课程独立声明具体型号和验证状�
 
 ## 理论范围与下一阶段
 
-此前列出的理论缺口已补齐：进阶 Attention、Hopper/SM100 异步交接、架构源码对照，以及入门样章、GEMM 调度和练习答案。各章证据见 [完成清单](theory-completion.md)。下一阶段以 GPU 实现、设备参数核验和实测为主，不把 CPU 检查改标为 GPU 验证。
+理论范围与 CPU 检查见[完成清单](theory-completion.md)。2026-10-22 首批 H20 实验已补齐基础/经典算子、五阶段 GEMM 和 Attention 前向，原始记录见[报告](../results/h20-2026-10-22/README.md)。下一阶段扩展精度、布局、调度、反向和架构特化；CPU 理论状态与各条 GPU 路径的验证状态继续分别记录。

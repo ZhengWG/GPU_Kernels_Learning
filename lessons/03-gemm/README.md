@@ -1,6 +1,6 @@
 # 03 GEMM
 
-状态：课程理论 v1 已提供；完整 CUDA 实现和 GPU 性能待验证。
+状态：理论 v1 和[五阶段 CUDA 实验](../../kernels/gemm/stages/README.md)已提供，完成 H20 正确性、三种 Sanitizer 与性能对照。TMA/WGMMA 和高级调度仍待扩展。
 
 1. [分块与数据复用](01-tiling.md)：从一个输出到一个输出块，手算读取量，理解边界与同步。
 2. [Tensor Core 与流水线](02-tensor-core-and-pipeline.md)：理解共同计算、缓冲区状态与调度选择。

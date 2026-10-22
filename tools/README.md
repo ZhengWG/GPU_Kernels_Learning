@@ -47,5 +47,6 @@ python3 tools/check_classic_operators.py
 - [check_gpu.py](check_gpu.py)：运行 GPU pytest，支持 `--suite basics/classic/gemm/attention/all` 和 `--sanitizer memcheck/racecheck/synccheck`，将命令、退出码与输出保存到 `--output-dir`。没有可用 CUDA 时明确失败。
 - [profile_sdpa.py](profile_sdpa.py)：对计时中的 Attention 输入记录 PyTorch operator 分派，区分 efficient/cuDNN 等实际路径，不把采集时间当作正常 kernel 延迟。
 - [common/gpu.py](../common/gpu.py)：CUDA C++ 编译缓存、当前 stream 传递、CUDA Graph 计时和 JSON 原始结果。
+- [plot_gpu_results.py](plot_gpu_results.py)：从四份实际结果生成 SVG，保存输入摘要与 Matplotlib 版本；仅重新绘图需要 Matplotlib，当前验证版本为 3.11.2。
 
 运行命令和已验证环境见[快速开始](../docs/setup/README.md)。GPU 检查需要 GPU 版 PyTorch、pytest、CUDA Toolkit 和主机 C++ 编译器；它们不属于 `check_all.py` 的标准库依赖。

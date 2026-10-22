@@ -1,6 +1,6 @@
 # 02 硬件与测量
 
-状态：背景讲解已有初版，配套 GPU 微实验待实现。
+状态：背景讲解和[经典算子 GPU 实验](../../kernels/operators/classic/README.md)已提供，完成 H20 验证和实测。
 
 阅读 [硬件参数含义](../../docs/hardware/README.md)、[存储与数据访问](../../docs/hardware/memory.md)、[性能判断](../../docs/methodology/performance-basics.md)。
 
@@ -18,3 +18,5 @@
 4. [融合](fusion.md)：数清中间数组读写，明确输出要求和舍入位置。
 
 从仓库根目录运行 `python3 tools/check_resource_budget.py` 和 `python3 tools/check_classic_operators.py`。完成标准：复算章节表格，解释每一步优化的收益与代价；CPU 检查通过不代表 GPU 实验完成。
+
+有 GPU 时运行 `python3 tools/check_gpu.py --suite classic`，再按[实验说明](../../kernels/operators/classic/README.md)测量三个转置版本。对照[实测分析](../../docs/methodology/h20-worked-profile.md)，解释共享内存布局、库基线和主机拷贝分别怎样影响结论。
