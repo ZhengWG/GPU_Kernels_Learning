@@ -1,0 +1,26 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z9gemm_wmmaPK6__halfS1_Pfiii' for 'sm_90'
+ptxas info    : Function properties for _Z9gemm_wmmaPK6__halfS1_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 0 barriers, 8192 bytes smem
+ptxas info    : Compile time = 12.809 ms
+ptxas info    : Compiling entry function '_Z10gemm_asyncPKfS0_Pfiii' for 'sm_90'
+ptxas info    : Function properties for _Z10gemm_asyncPKfS0_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 1 barriers, 4096 bytes smem
+ptxas info    : Compile time = 8.343 ms
+ptxas info    : Compiling entry function '_Z13gemm_registerPKfS0_Pfiii' for 'sm_90'
+ptxas info    : Function properties for _Z13gemm_registerPKfS0_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 4096 bytes smem
+ptxas info    : Compile time = 17.304 ms
+ptxas info    : Compiling entry function '_Z11gemm_sharedPKfS0_Pfiii' for 'sm_90'
+ptxas info    : Function properties for _Z11gemm_sharedPKfS0_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 1 barriers, 2048 bytes smem
+ptxas info    : Compile time = 5.287 ms
+ptxas info    : Compiling entry function '_Z11gemm_directPKfS0_Pfiii' for 'sm_90'
+ptxas info    : Function properties for _Z11gemm_directPKfS0_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 0 barriers
+ptxas info    : Compile time = 7.217 ms

@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/usr/local/cuda/bin/compute-sanitizer",
+    "--tool",
+    "synccheck",
+    "--error-exitcode",
+    "1",
+    "/opt/sglang/bin/python3",
+    "-m",
+    "pytest",
+    "kernels/gemm/stages",
+    "-q",
+    "-x"
+  ],
+  "utc": "2026-10-22T13:19:31.900581+00:00",
+  "returncode": 0,
+  "log": "gemm-synccheck.txt"
+}

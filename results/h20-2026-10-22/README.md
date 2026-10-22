@@ -55,6 +55,22 @@ GKL_BASE_COMMIT=6a166e6 python3 -m kernels.operators.classic.benchmark --output 
 
 54 个测试通过，三种 Sanitizer 均无错误或竞争报告。各次命令、退出码和输出分别存于 `classic-pytest`、`classic-memcheck`、`classic-racecheck`、`classic-synccheck` 的 JSON/TXT 文件；[classic.json](classic.json) 保存完整计时。[实验说明](../../kernels/operators/classic/README.md)解释支持范围、参考精度和各版本的取舍。
 
+## 第三批：GEMM
+
+第三批 [GEMM](../../kernels/gemm/stages/README.md)：51 个测试通过，三种 Sanitizer 无错误或竞争。`gemm-pytest`、`gemm-memcheck`、`gemm-racecheck`、`gemm-synccheck` 的 JSON/TXT 记录检查命令与结果；[gemm.json](gemm.json)记录五版实测，FP32/FP16 分组对照。复现命令为：
+
+```bash
+python3 tools/check_gpu.py --suite gemm --output-dir results/h20-2026-10-22
+python3 tools/check_gpu.py --suite gemm --sanitizer memcheck --output-dir results/h20-2026-10-22
+python3 tools/check_gpu.py --suite gemm --sanitizer racecheck --output-dir results/h20-2026-10-22
+python3 tools/check_gpu.py --suite gemm --sanitizer synccheck --output-dir results/h20-2026-10-22
+GKL_BASE_COMMIT=6a166e6 python3 -m kernels.gemm.stages.benchmark --output results/h20-2026-10-22/gemm.json
+nvcc -std=c++17 -O3 -lineinfo -arch=sm_90 -I . -c kernels/gemm/stages/gemm.cu --ptxas-options=-v -o build/gemm-resources.o
+cuobjdump --dump-sass build/gemm-resources.o
+```
+
+[gemm-resources.txt](gemm-resources.txt)和[gemm-instructions.json](gemm-instructions.json)分别保存资源报告和反汇编摘要。
+
 ## 如何解释时间
 
 CUDA Graph 在计时前捕获并预留所需输出/工作空间。CUDA Events 测量重放中的设备工作，除以调用次数，排除编译、分配、主机传输和 Python 提交。每图 32 次调用、每轮 10 次重放、7 轮交错执行各版本；所有样本与极值保留在 JSON 中。普通 Python 调用的端到端开销需要另外测量。
