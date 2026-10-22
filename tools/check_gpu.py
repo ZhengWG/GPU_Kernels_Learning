@@ -13,6 +13,7 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 SUITES = {
     "basics": "kernels/basics/vector_add",
+    "classic": "kernels/operators/classic",
 }
 
 

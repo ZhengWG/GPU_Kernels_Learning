@@ -4,7 +4,7 @@
 
 面向会基本 Python、没有写过 GPU 算子、对 C++ 不熟悉的同学。通过图解、完整代码和可复现实验，学习数据如何移动、线程如何分工，以及代码为什么变快。
 
-> 当前状态：理论课程 v1 已提供，见[完成清单](docs/theory-completion.md)。首个 [vector add CUDA 实验](kernels/basics/vector_add/README.md) 已在实际 H20 完成编译、正确性、内存检查和计时，见[实测记录](results/h20-2026-10-22/README.md)。其余 GPU 实验与交互演示继续分批补充。
+> 当前状态：理论课程 v1 已提供，见[完成清单](docs/theory-completion.md)。[vector add](kernels/basics/vector_add/README.md) 与[首批经典算子](kernels/operators/classic/README.md)已在实际 H20 完成编译、正确性、Sanitizer 和计时，见[实测记录](results/h20-2026-10-22/README.md)。其余 GPU 实验与交互演示继续分批补充。
 
 ## 学完能做什么
 
@@ -80,7 +80,7 @@ python3 tools/check_all.py
 
 | 范围 | 计划内容 | 当前状态 |
 | --- | --- | --- |
-| H20 主线 | 基础算子、GEMM、Attention、数据搬运与计算重叠 | vector add 已验证，其余分批实施 |
+| H20 主线 | 基础算子、GEMM、Attention、数据搬运与计算重叠 | vector add 与首批经典算子已验证，其余分批实施 |
 | B 系列扩展 | 对应硬件能力、实现差异与上游案例 | 待选定具体型号、待验证 |
 | 无 GPU 学习 | 图解、自测、Python 数学检查 | 理论 v1 已提供；浏览器交互演示待补 |
 
@@ -197,7 +197,7 @@ GPU_Kernels_Learning/
 - [x] 补齐源码逐段对照、练习答案与统一 CPU 检查。
 - [x] 补齐 vector add CUDA 实现、验证与计时。
 - [x] 在实际 H20 上验证首批环境，记录设备参数。
-- [ ] 完成转置、归约和 Softmax 基础实验。
+- [x] 完成连续 FP32 的转置、行求和和 Softmax 基础实验。
 - [ ] 完成 GEMM 优化链与 Attention 的 GPU 实验。
 - [ ] 完成经典算子 GPU 实验、上游性能复现和 B 系列设备验证。
 

@@ -200,7 +200,10 @@ def main():
     assert f32(16777216. + 1.) == 16777216.
     assert 16777216. + 1. == 16777217.
     md = 3 * 33
-    assert 6*md - 4*md == 2*md  # bias + ReLU intermediate write/read
+    bias_inputs = {"x": md, "bias": md}
+    separate = sum(bias_inputs.values()) + 2*md + md
+    fused = sum(bias_inputs.values()) + md
+    assert (separate, fused, separate-fused) == (5*md, 3*md, 2*md)
     assert 7*md - 4*md == 3*md  # residual RMS, specified two-pass baseline
     print(f'Fusion: {fusion_cases} residual RMS comparisons, bias/ReLU and rounding checks passed.')
     print('CPU math/index checks only; no CUDA synchronization, FP8 simulation or GPU timing.')

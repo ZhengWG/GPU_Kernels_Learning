@@ -43,6 +43,18 @@ GKL_BASE_COMMIT=3a04252 python3 -m kernels.basics.vector_add.benchmark --output 
 
 基础提交号标识此次开发起点；尚未提交的实际实现由 JSON 中的源码摘要标识。后续分批提交保留各次测试命令和结果，避免用某个提交名替代正在执行的源码版本。
 
+## 第二批：经典算子
+
+```bash
+python3 tools/check_gpu.py --suite classic --output-dir results/h20-2026-10-22
+python3 tools/check_gpu.py --suite classic --sanitizer memcheck --output-dir results/h20-2026-10-22
+python3 tools/check_gpu.py --suite classic --sanitizer racecheck --output-dir results/h20-2026-10-22
+python3 tools/check_gpu.py --suite classic --sanitizer synccheck --output-dir results/h20-2026-10-22
+GKL_BASE_COMMIT=6a166e6 python3 -m kernels.operators.classic.benchmark --output results/h20-2026-10-22/classic.json
+```
+
+54 个测试通过，三种 Sanitizer 均无错误或竞争报告。各次命令、退出码和输出分别存于 `classic-pytest`、`classic-memcheck`、`classic-racecheck`、`classic-synccheck` 的 JSON/TXT 文件；[classic.json](classic.json) 保存完整计时。[实验说明](../../kernels/operators/classic/README.md)解释支持范围、参考精度和各版本的取舍。
+
 ## 如何解释时间
 
 CUDA Graph 在计时前捕获并预留所需输出/工作空间。CUDA Events 测量重放中的设备工作，除以调用次数，排除编译、分配、主机传输和 Python 提交。每图 32 次调用、每轮 10 次重放、7 轮交错执行各版本；所有样本与极值保留在 JSON 中。普通 Python 调用的端到端开销需要另外测量。
