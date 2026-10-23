@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SUITES = {
     "basics": "kernels/basics/vector_add",
     "classic": "kernels/operators/classic",
+    "dropout": "kernels/operators/dropout_philox",
     "triton-softmax": "kernels/operators/triton_softmax",
     "gemm": "kernels/gemm/stages",
     "gemm-scheduling": "kernels/gemm/scheduling",
@@ -52,7 +53,7 @@ def main():
     log = output / f"{name}.txt"
     with log.open("w") as stream:
         result = subprocess.run(
-            command, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT
+            command, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT, check=False
         )
     (output / f"{name}.json").write_text(
         json.dumps(

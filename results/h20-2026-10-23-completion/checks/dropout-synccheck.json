@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/usr/local/cuda/bin/compute-sanitizer",
+    "--tool",
+    "synccheck",
+    "--error-exitcode",
+    "1",
+    "/opt/sglang/bin/python3",
+    "-m",
+    "pytest",
+    "kernels/operators/dropout_philox",
+    "-q",
+    "-x"
+  ],
+  "utc": "2026-10-23T06:30:47.629888+00:00",
+  "returncode": 0,
+  "log": "dropout-synccheck.txt"
+}

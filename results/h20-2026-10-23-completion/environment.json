@@ -1,0 +1,58 @@
+{
+  "captured_utc": "2026-10-23T06:25:24.739010+00:00",
+  "python": "3.12.3",
+  "platform": "Linux-5.10.134-16.3.al8.x86_64-x86_64-with-glibc2.39",
+  "packages": {
+    "torch": "2.14.1",
+    "pytest": "9.1.1",
+    "triton": "3.8.0",
+    "numpy": "2.4.6",
+    "ninja": "1.13.2"
+  },
+  "torch_cuda_build": "13.0",
+  "visible_count": 1,
+  "selected_uuid": "GPU-d4dfec14-42a9-c995-53c7-2348fa6009b1",
+  "visible_devices": {
+    "CUDA_VISIBLE_DEVICES": "GPU-d4dfec14-42a9-c995-53c7-2348fa6009b1",
+    "NVIDIA_VISIBLE_DEVICES": "GPU-d4dfec14-42a9-c995-53c7-2348fa6009b1"
+  },
+  "properties": {
+    "name": "NVIDIA H20",
+    "compute_capability": "9.0",
+    "sm_count": 78,
+    "global_bytes": 102096961536,
+    "warp_size": 32,
+    "max_threads_per_block": 1024,
+    "max_threads_per_sm": 2048,
+    "registers_per_block": 65536,
+    "registers_per_sm": 65536,
+    "shared_bytes_per_block": 49152,
+    "shared_bytes_per_block_optin": 232448,
+    "shared_bytes_per_sm": 233472,
+    "l2_bytes": 62914560,
+    "driver_api": 13000,
+    "runtime_api": 13000
+  },
+  "nvcc": {
+    "returncode": 0,
+    "stdout": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Jul_16_07:30:01_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.48\nBuild cuda_13.0.r13.0/compiler.36260728_0\n",
+    "stderr": ""
+  },
+  "gpu_snapshot": {
+    "returncode": 0,
+    "stdout": "uuid, name, driver_version, pstate, utilization.gpu [%], memory.used [MiB], memory.total [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], power.limit [W]\nGPU-d4dfec14-42a9-c995-53c7-2348fa6009b1, NVIDIA H20, 570.124.06, P0, 0 %, 4 MiB, 97871 MiB, 345 MHz, 2619 MHz, 75.20 W, 500.00 W\n",
+    "stderr": ""
+  },
+  "compute_processes": {
+    "returncode": 0,
+    "stdout": "gpu_uuid, pid, used_gpu_memory [MiB], process_name\n",
+    "stderr": ""
+  },
+  "tools": {
+    "compute-sanitizer": "/usr/local/cuda/bin/compute-sanitizer",
+    "ncu": "/usr/local/bin/ncu",
+    "nsys": "/usr/local/cuda/bin/nsys",
+    "cmake": "/usr/local/bin/cmake",
+    "g++": "/usr/bin/g++"
+  }
+}
