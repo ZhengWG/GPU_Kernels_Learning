@@ -11,8 +11,9 @@ LOADED_SOURCES.add(Path(__file__).resolve())
 
 @triton.jit
 def kernel(x, y, stride_row, stride_col, columns: tl.constexpr, BLOCK: tl.constexpr):
-    row = tl.program_id(0)
-    c = tl.arange(0, BLOCK)
+    # Promote before multiplication: small numel can have >2**31 stride offsets.
+    row = tl.program_id(0).to(tl.int64)
+    c = tl.arange(0, BLOCK).to(tl.int64)
     value = tl.load(
         x + row * stride_row + c * stride_col, c < columns, other=-float("inf")
     ).to(tl.float32)

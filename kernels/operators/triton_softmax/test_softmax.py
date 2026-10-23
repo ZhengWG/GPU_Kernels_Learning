@@ -58,3 +58,16 @@ def test_rejections_and_stream():
         y = x * 3
         torch.testing.assert_close(softmax(y), torch.softmax(y, -1))
     torch.cuda.synchronize()
+
+
+def test_large_physical_offset():
+    # Only 51 logical elements, but the last row starts beyond 2**31 elements.
+    # Reserve ~4 GiB on H20; touch only the three small rows.
+    x = torch.empty_strided(
+        (3, 17), (2**30 + 256, 1), device="cuda", dtype=torch.float16
+    )
+    values = torch.arange(51, device="cuda", dtype=torch.float16).reshape(3, 17) / 8
+    x.copy_(values)
+    torch.testing.assert_close(
+        softmax(x), values.double().softmax(-1).half(), atol=2e-6, rtol=2e-3
+    )
