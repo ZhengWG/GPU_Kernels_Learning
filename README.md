@@ -4,7 +4,7 @@
 
 面向会基本 Python、没有写过 GPU 算子、对 C++ 不熟悉的同学。通过图解、完整代码和可复现实验，学习数据如何移动、线程如何分工，以及代码为什么变快。
 
-> 当前状态：理论课程 v1 已提供，见[完成清单](docs/theory-completion.md)。[vector add](kernels/basics/vector_add/README.md)、[经典算子](kernels/operators/classic/README.md)、[五阶段 GEMM](kernels/gemm/stages/README.md)和[Attention 前向](kernels/attention/forward/README.md)已在实际 H20 完成编译、正确性、Sanitizer 和计时，见[实测记录](results/h20-2026-10-22/README.md)。更多精度、布局、架构特化与交互演示继续分批补充。
+> 当前状态：理论课程 v1 已提供，见[完成清单](docs/theory-completion.md)。七组 GPU 实验共 311 个测试通过，覆盖基础/经典算子、GEMM 调度、Attention 前向/反向及 packed/paged KV，并提供 Triton 对照。[固定版本 DeepGEMM 与 FlashAttention-3](case_studies/h20-reproduction.md)已完成代表性 H20 路径复现，见[第二批报告](results/h20-2026-10-23/README.md)。B 系列实机验证本轮跳过。
 
 ## 学完能做什么
 
@@ -70,7 +70,7 @@ python3 -m kernels.basics.vector_add.run
 python3 tools/check_gpu.py --suite all
 ```
 
-首批四组实验共 220 个 GPU 测试通过；[第二批进阶 Attention](kernels/attention/advanced/README.md)新增 36 个测试，覆盖反向、显式 dropout、packed/paged KV 和 split-KV。各实验另附 Sanitizer、计时、参考精度与支持范围。
+首批四组实验共 220 个 GPU 测试通过；第二批新增[进阶 Attention](kernels/attention/advanced/README.md) 36 个、[GEMM 调度](kernels/gemm/scheduling/README.md) 21 个、[Triton Softmax](kernels/operators/triton_softmax/README.md) 34 个，最终回归共 311 个。各实验另附 Sanitizer、计时、参考精度与支持范围。
 
 ![H20 实际测量：向量相加、转置、GEMM 与 Attention](results/h20-2026-10-22/figures/overview.svg)
 
@@ -96,9 +96,9 @@ python3 tools/check_gpu.py --suite all
 
 | 范围 | 计划内容 | 当前状态 |
 | --- | --- | --- |
-| H20 主线 | 基础算子、GEMM、Attention、数据搬运与计算重叠 | 首批基础/经典算子、五阶段 GEMM 和 Attention 前向已验证 |
+| H20 主线 | 基础算子、GEMM、Attention、数据搬运与计算重叠 | 七组实验、固定上游 FP8/BF16 GEMM 与 Hopper Attention 已验证 |
 | B 系列扩展 | 对应硬件能力、实现差异与上游案例 | 本轮跳过实机验证，保留理论阅读 |
-| 无 GPU 学习 | 图解、自测、Python 数学检查 | 理论 v1 已提供；浏览器交互演示待补 |
+| 无 GPU 学习 | 图解、自测、Python 数学检查 | 理论 v1 与[分片合并交互演示](kernels/attention/advanced/interactive/index.html)已提供 |
 
 硬件资料将分别记录官方参数和本机实测值，包含具体型号、来源、核验日期与软件环境。见 [硬件入口](docs/hardware/README.md)。
 
@@ -112,7 +112,7 @@ python3 tools/check_gpu.py --suite all
 
 ## 章节与实验计划
 
-理论课程已提供；GPU 实验按目录标记各自的代码、正确性与实测状态，当前从 vector add 开始。目录存在不代表所有规划版本已经实现。
+理论课程已提供；GPU 实验按目录标记各自的代码、正确性与实测状态。按学习顺序从 vector add 开始，目录存在不代表所有可能版本已经实现。
 
 | 顺序 | 章节 | 核心问题 | 入口 |
 | --- | --- | --- | --- |
@@ -133,7 +133,7 @@ python3 tools/check_gpu.py --suite all
 
 Python 参考 → 分步计算 → 逐块更新 Softmax → 分块融合 → 线程分工优化 → 现代实现阅读。
 
-理论已覆盖前向、causal（只看当前位置及之前的位置）、GQA（多组查询共享键和值）、Decode、变长/分页、跨块合并与反向。GPU 实验仍按从前向到进阶的顺序实施。见 [Attention 实验](kernels/attention/README.md)。
+理论已覆盖前向、causal（只看当前位置及之前的位置）、GQA（多组查询共享键和值）、Decode、变长/分页、跨块合并与反向。对应 GPU 实验已提供，进阶路径目前限定 FP32 和显式 dropout mask；融合低内存反向仍为后续扩展。见 [Attention 实验](kernels/attention/README.md)。
 
 ### 其他经典算子
 
@@ -197,7 +197,7 @@ GPU_Kernels_Learning/
 | [FlashAttention](https://github.com/dao-ailab/flash-attention) | Attention 算法与工程实现案例 |
 | [DeepGEMM](https://github.com/deepseek-ai/DeepGEMM) | 现代矩阵乘法与架构特化案例 |
 
-参考链接不表示已完成复现。案例落地时固定上游 commit，注明来源与适用许可证。
+DeepGEMM 和 FlashAttention 的代表性 SM90 路径已[固定版本复现](case_studies/h20-reproduction.md)；SOLAR、KDA 和 KDA-Pilot 目前为源码阅读案例。每条路径分别注明来源、适用许可证与验证范围。
 
 ## 建设顺序
 
@@ -217,7 +217,8 @@ GPU_Kernels_Learning/
 - [x] 完成首批 GEMM 优化链与 Attention 前向 GPU 实验。
 - [x] 验证 FP32 GEMM 高级调度及 Attention 反向、显式 dropout、packed/paged KV 和 split-KV。
 - [ ] 扩展低精度进阶路径、融合反向和架构特化。
-- [ ] 完成经典算子 GPU 实验和 H20 上游性能复现。
+- [x] 完成首批经典算子、Triton 精度/stride 对照和代表性 H20 上游复现。
+- [x] 补充可离线运行的 Attention 分片合并交互演示。
 - B 系列设备验证：本轮跳过，另行安排。
 
 参与方式见 [贡献约定](CONTRIBUTING.md)。

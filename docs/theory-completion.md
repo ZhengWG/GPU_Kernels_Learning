@@ -33,16 +33,17 @@ python3 tools/check_all.py
 
 ## 理论完成后的 GPU 状态
 
-2026-10-22 已在实际 H20 完成四组实验共 220 个测试，并提供设备参数、环境快照、编译资源、正确性/内存/竞争/同步检查和代表性计时。入口见[快速开始](setup/README.md)，证据见[实测报告](../results/h20-2026-10-22/README.md)。
+2026-10-22 首批完成 220 个测试，2026-10-23 扩展到七组实验共 311 个测试，并完成固定上游的代表性路径复现。已提供设备参数、环境快照、编译资源、正确性/内存/竞争/同步检查和计时。入口见[快速开始](setup/README.md)，证据见[第二批报告](../results/h20-2026-10-23/README.md)。
 
 | 范围 | 当前 GPU 状态 |
 | --- | --- |
 | vector add | 完整 C++ 调用、两个 CUDA 版本、PyTorch 对照与主机传输分析已提供 |
-| 经典算子 | 连续 FP32 的转置、行求和、Softmax、归一化、短行扫描、RoPE、INT8 和融合已验证 |
-| GEMM | FP32 直接/共享/寄存器/异步版本及 FP16 WMMA 已验证；高级调度、TMA/WGMMA 待扩展 |
-| Attention | FP32/FP16 前向、GQA、变长有效长度、causal 和 Decode 已验证；反向、packed/paged、split-KV 和 dropout 待扩展 |
-| 上游与 B 系列 | 固定源码阅读已有；固定上游版本性能复现、SM100 实机指令与 B 系列验证仍待完成 |
+| 经典算子 | 连续 FP32 的转置、行求和、Softmax、归一化、短行扫描、RoPE、INT8 和融合；另有 Triton FP32/FP16/BF16、stride 对照 |
+| GEMM | 五阶段实验与 grouped/persistent/split-K 已验证；TMA/WGMMA 通过固定 DeepGEMM FP8/BF16 原生路径在 H20 执行并检查生成指令 |
+| Attention | FP32/FP16 前向；另有 FP32 反向、packed/paged、split-KV 与固定 dropout mask，验证 GQA 与右下对齐 causal |
+| 上游 | 固定 DeepGEMM 和 FlashAttention-3 代表性 H20 路径已构建/验证/计时；SOLAR、KDA 仍为源码阅读 |
+| B 系列 | 本轮跳过实机验证，保留 SM100 理论与源码阅读 |
 
 单个实验的通过不扩展到未测的 dtype、布局或架构，原始报告保留更慢的输入与实现。CUDA Graph 的设备计时和含主机拷贝的程序开销分别说明。
 
-交互演示是后续教学形式扩展，不阻塞静态理论课程。多 GPU 通信、稀疏/MoE 专用算子、完整服务系统与所有硬件变体不在本轮课程范围；后续扩课单独列目标，避免把它们混作当前章节的未完成项。
+[分片合并交互演示](../kernels/attention/advanced/interactive/index.html)可离线运行，仅展示 CPU 数学。低内存融合反向、设备 dropout RNG、更多精度/布局与独立教学版 TMA/WGMMA 仍是可选扩展。多 GPU 通信、稀疏/MoE 专用算子、完整服务系统与所有硬件变体不在本轮课程范围；后续扩课单独列目标。

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>逐片合并 Attention · GPU Kernels Learning</title>
+<style>
+  :root { color-scheme: light; font: 16px/1.6 system-ui,sans-serif; color:#182535; background:#f3f5f7; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:32px 20px 64px; }
+  main { max-width:1000px; margin:auto; }
+  h1 { font-size:32px; line-height:1.3; margin:8px 0 14px; }
+  h2 { font-size:20px; margin:0 0 12px; }
+  p { margin:10px 0; }
+  .eyebrow { color:#526476; font-size:14px; }
+  .panel { background:white; border:1px solid #dce3e8; border-radius:14px; padding:24px; margin:20px 0; }
+  .controls,.buttons,.results { display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
+  .fields { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:18px 0; }
+  label { display:block; font-weight:600; }
+  input[type=text] { display:block; width:100%; margin-top:6px; padding:10px; border:1px solid #aebdc9; border-radius:7px; font:inherit; }
+  select,button { padding:9px 13px; font:inherit; border:1px solid #aebdc9; border-radius:7px; background:white; }
+  button { cursor:pointer; }
+  button.primary { color:white; background:#12645c; border-color:#12645c; }
+  button:disabled { opacity:.45; cursor:default; }
+  button:focus-visible,input:focus-visible,select:focus-visible { outline:3px solid #60b8ad; outline-offset:3px; }
+  .keys,.cards { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+  .key { min-width:74px; border-top:4px solid var(--accent); background:#f0f5f8; border-radius:5px; padding:9px; font-size:14px; }
+  .masked { opacity:.45; text-decoration:line-through; }
+  .card { flex:1 1 190px; padding:16px; border:1px solid #dce3e8; border-top:4px solid var(--accent); border-radius:8px; }
+  .pending { opacity:.45; }
+  .stat { min-width:180px; flex:1; background:#eff6f4; border-radius:9px; padding:16px; }
+  .number { display:block; font-size:28px; font-weight:700; color:#12645c; }
+  .muted { color:#526476; font-size:14px; }
+  .formula { padding:15px; overflow-x:auto; background:#f3f5f7; font:14px/1.8 ui-monospace,monospace; border-radius:7px; }
+  #error { color:#a12828; }
+  @media(max-width:600px) { body{padding:20px 12px;} .panel{padding:17px;} .fields{grid-template-columns:1fr;} h1{font-size:27px;} }
+</style>
+<main>
+  <div class="eyebrow">GPU Kernels Learning / Attention</div>
+  <h1>把一行 Attention，分给多个 CTA</h1>
+  <p>改变每片的键数，观察局部的最大值 m、分母 l 和加权和 u，怎样合并成同一个输出。</p>
+  <p class="muted">浏览器 CPU 数学演示，使用 JavaScript 双精度；不是 GPU 仿真或性能测量。完整 CUDA 实验见上一级 README。</p>
+  <section class="panel">
+    <h2>1. 选择分数和数值</h2>
+    <div class="buttons"><button id="ordinary">普通分数</button><button id="huge">巨大公共分数：3+1 分片</button></div>
+    <div class="fields">
+      <label>QK 分数（已含缩放，逗号分隔）<input id="scores" type="text" value="1, 2, 3, 4, 2, 1, 0, -1"></label>
+      <label>对应的 V（每个键一个标量）<input id="values" type="text" value="0, 1, 2, 3, 4, 5, 6, 7"></label>
+    </div>
+    <div class="controls">
+      <label>每片键数 <select id="tile"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>8</option></select></label>
+      <label>有效键数 <input id="valid" type="range" min="0" max="8" value="8"> <output id="validLabel">8</output></label>
+      <label><input id="reverse" type="checkbox"> 逆序合并</label>
+    </div>
+    <p id="error" role="alert"></p>
+    <div id="keys" class="keys" aria-label="键与分片"></div>
+  </section>
+  <section class="panel">
+    <h2>2. 逐片计算局部状态</h2>
+    <div class="buttons"><button id="next" class="primary">计算下一片</button><button id="all">计算全部</button><button id="reset">重置进度</button><span id="progress" aria-live="polite"></span></div>
+    <div id="cards" class="cards"></div>
+  </section>
+  <section class="panel" aria-live="polite">
+    <h2>3. 先统一缩放，再相加</h2>
+    <div class="formula">M = max(mₛ)<br>aₛ = exp(mₛ − M)，空片 aₛ = 0<br>L = Σ aₛ lₛ，U = Σ aₛ uₛ<br>O = U / L；全部屏蔽时 O = 0</div>
+    <div class="results" style="margin-top:16px">
+      <div class="stat">已计算分片的合并输出<span id="merged" class="number">0</span></div>
+      <div class="stat">整行参考输出<span id="reference" class="number"></span></div>
+      <div class="stat">直接平均各片输出<span id="average" class="number">0</span><span class="muted">此算法忽略各片的权重，通常不正确。</span></div>
+    </div>
+    <p id="comparison"></p>
+    <p class="muted">试试“巨大公共分数”：前三个 V=0，最后一个 V=4。两片的输出分别是 0 和 4，但分母分别为 3 和 1，整行输出应为 1。存储 m、l、u 并先做最大值差，可保留这个比例。</p>
+    <p class="muted">输入已经舍入掉的信息无法恢复；本页不声称双精度或 CUDA FP32 能区分 1e20 与 1e20+1。设置 0 个有效键，检查全空状态。</p>
+  </section>
+</main>
+<script src="math.js"></script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const colors = ["#12645c", "#7655a3", "#b27023", "#3976b7"];
+const fmt = x => x === -Infinity ? "−∞" : (Math.abs(x)>=1e6 || (x!==0 && Math.abs(x)<1e-4) ? x.toExponential(5) : Number(x.toPrecision(7)).toString());
+let step = 0;
+function parse(id) {
+  const text = $(id).value.trim();
+  const items = text ? text.split(",").map(s => s.trim()) : [];
+  if (!items.length || items.length > 32 || items.some(s => !s)) throw Error("请填写 1..32 个数，用逗号分隔。");
+  const values = items.map(s => /^-inf(inity)?$/i.test(s) ? -Infinity : Number(s));
+  if (values.some(x => Number.isNaN(x) || x === Infinity || (x !== -Infinity && Math.abs(x)>1e100))) throw Error("分数需为有限数或 -inf，绝对值不超过 1e100。");
+  return values;
+}
+function render() {
+  try {
+    const scores = parse("scores"), values = parse("values");
+    if (scores.length !== values.length || values.some(x => !Number.isFinite(x) || Math.abs(x)>1e10)) throw Error("两行长度必须相同，V 需为有限数且绝对值不超过 1e10。");
+    $("error").textContent = "";
+    $("valid").max = scores.length;
+    const valid = Number($("valid").value), tile = Number($("tile").value);
+    $("validLabel").textContent = valid;
+    const masked = scores.map((x,i) => i<valid ? x : -Infinity);
+    const states = [];
+    for (let i=0;i<scores.length;i+=tile) states.push(AttentionMath.partial(masked.slice(i,i+tile),values.slice(i,i+tile)));
+    step = Math.min(step, states.length);
+    $("keys").innerHTML = scores.map((s,i) => `<div class="key ${i>=valid ? "masked" : ""}" style="--accent:${colors[Math.floor(i/tile)%4]}">键 ${i}<br>s=${fmt(s)}<br>V=${fmt(values[i])}</div>`).join("");
+    $("cards").innerHTML = states.map((s,i) => `<div class="card ${i>=step ? "pending" : ""}" style="--accent:${colors[i%4]}"><strong>分片 ${i+1} · 键 ${i*tile}..${Math.min((i+1)*tile,scores.length)-1}</strong><br>${i>=step ? "等待计算" : `m=${fmt(s.m)}<br>l=${fmt(s.l)}<br>u=${fmt(s.u)}<br>局部输出=${fmt(s.l ? s.u/s.l : 0)}`}</div>`).join("");
+    const selected = states.slice(0,step);
+    if ($("reverse").checked) selected.reverse();
+    const merged = AttentionMath.merge(selected), reference = AttentionMath.merge([AttentionMath.partial(masked,values)]);
+    const active = selected.filter(s => s.l>0);
+    const average = active.length ? active.reduce((a,s) => a+s.u/s.l,0)/active.length : 0;
+    $("merged").textContent = fmt(merged.output);
+    $("reference").textContent = fmt(reference.output);
+    $("average").textContent = fmt(average);
+    $("progress").textContent = `${step} / ${states.length} 片`;
+    $("comparison").textContent = step===states.length ? `全部计算完成，与整行参考的绝对误差：${fmt(Math.abs(merged.output-reference.output))}` : "先计算下一片；中途的合并输出只包含已经计算的键。";
+    $("next").disabled = step===states.length;
+    $("all").disabled = step===states.length;
+  } catch(e) {
+    $("error").textContent = e.message;
+    $("next").disabled = $("all").disabled = true;
+    $("keys").textContent = $("cards").textContent = $("progress").textContent = "";
+    for (const id of ["merged","reference","average"]) $(id).textContent = "—";
+    $("comparison").textContent = "修正输入后继续计算。";
+  }
+}
+for (const id of ["scores","values","tile","valid"]) $(id).addEventListener("input",() => {step=0;render();});
+$("reverse").addEventListener("change",render);
+$("next").onclick = () => {step++;render();};
+$("all").onclick = () => {step=32;render();};
+$("reset").onclick = () => {step=0;render();};
+$("ordinary").onclick = () => {$("scores").value="1, 2, 3, 4, 2, 1, 0, -1";$("values").value="0, 1, 2, 3, 4, 5, 6, 7";$("valid").max=8;$("valid").value=8;step=0;render();};
+$("huge").onclick = () => {$("scores").value="1e20, 1e20, 1e20, 1e20";$("values").value="0, 0, 0, 4";$("tile").value="3";$("valid").max=4;$("valid").value=4;step=0;render();};
+render();
+</script>
+</html>

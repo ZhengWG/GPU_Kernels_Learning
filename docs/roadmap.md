@@ -1,6 +1,6 @@
 # 学习路线
 
-状态：理论课程 v1 已提供，详见[理论完成清单](theory-completion.md)。首个 H20 CUDA 实验已完成，见[快速开始](setup/README.md)；后续实现与性能验证分批推进。
+状态：理论课程 v1、七组 H20 GPU 实验及固定上游代表性路径已验证，详见[完成清单](theory-completion.md)与[快速开始](setup/README.md)。B 系列实机验证本轮跳过。
 
 先读 [背景知识入口](prerequisites/README.md)：C++、张量布局、算子数学、浮点数、线程执行、存储、同步、性能判断与编译流程。来源见 [资料导航](references.md)。
 
@@ -35,4 +35,4 @@ H20 为实际验证主线。本轮跳过 B 系列实机验证，保留相关理�
 
 ## 理论范围与下一阶段
 
-理论范围与 CPU 检查见[完成清单](theory-completion.md)。2026-10-22 首批 H20 实验已补齐基础/经典算子、五阶段 GEMM 和 Attention 前向，原始记录见[报告](../results/h20-2026-10-22/README.md)。下一阶段扩展精度、布局、调度、反向和架构特化；CPU 理论状态与各条 GPU 路径的验证状态继续分别记录。
+理论范围与 CPU 检查见[完成清单](theory-completion.md)。第二批 H20 实验补齐 GEMM 调度、Attention 反向/分页/split-KV、Triton 精度与 stride 对照、固定上游 Hopper 路径及离线交互演示，原始记录见[报告](../results/h20-2026-10-23/README.md)。低内存融合反向、设备随机数与更多布局/架构模板仍可扩展，已验证范围按每个实验独立声明。
