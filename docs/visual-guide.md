@@ -25,6 +25,14 @@ python3 tools/check_docs.py
 
 脚本只生成缺失或图源/配置已变化的 SVG，保留其他图，避免无关改动。
 
+生成结果使用 `viewBox` 的宽高作为 SVG 自身尺寸，让较窄的竖向图按自然大小展示；页面仍可按可用宽度缩小图片。渲染尺寸策略改变时，即使图源摘要没变，也可只重画一张图：
+
+```bash
+python3 tools/render_diagrams.py --mermaid-js /path/to/mermaid.min.js --browser /path/to/chrome --source docs/hardware/figures/memory-01.mmd --force
+```
+
+`--source` 可重复指定，路径相对仓库根目录；不加它时检查所有图源。`--force` 强制重画所选图，不改变图源摘要的计算方式。
+
 这些额外工具仅供维护者绘图，读者阅读和运行 CPU 检查不需要安装。检查脚本确认本地链接、SVG 格式和图源摘要，视觉检查还需查看导出的图片。
 
 固定渲染文件：[mermaid.min.js 10.9.1](https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js)。SHA-256：`61b335a46df05a7ce1c98378f60e5f3e77a7fb608a1056997e8a649304a936d6`。下载放在仓库外，脚本核对摘要；不需要安装 npm 依赖。

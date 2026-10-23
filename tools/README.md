@@ -20,7 +20,7 @@ python3 tools/check_theory.py
 
 [check_docs.py](check_docs.py) 检查本地文档链接、代码块和 SVG 图源是否同步，运行 `python3 tools/check_docs.py`。
 
-[render_diagrams.py](render_diagrams.py) 使用固定版本 Mermaid 10.9.1 浏览器文件生成静态 SVG，配置见 [mermaid-config.json](mermaid-config.json)。仅绘图维护需要外部工具，CPU 检查没有第三方依赖。
+[render_diagrams.py](render_diagrams.py) 使用固定版本 Mermaid 10.9.1 浏览器文件生成静态 SVG，配置见 [mermaid-config.json](mermaid-config.json)。支持重复传入 `--source` 选择图源、配合 `--force` 强制重画；生成时固定 SVG 自身宽高，保留较窄图形的自然大小。完整命令见[图解约定](../docs/visual-guide.md)。仅绘图维护需要外部工具，CPU 检查没有第三方依赖。
 
 [check_resource_budget.py](check_resource_budget.py) 复算三个分块候选、驻留块上界和尾块比例。预算是教学假设，没有检测 H20，也没有实现完整硬件资源计算器。
 
