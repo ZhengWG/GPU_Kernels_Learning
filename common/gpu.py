@@ -22,11 +22,11 @@ LOADED_SOURCES = set()
 
 
 @functools.lru_cache(None)
-def library(relative_source, extra_flags=()):
+def library(relative_source, extra_flags=(), *, architecture=None):
     source = ROOT / relative_source
     LOADED_SOURCES.add(source)
     major, minor = torch.cuda.get_device_capability()
-    architecture = f"sm_{major}{minor}"
+    architecture = architecture or f"sm_{major}{minor}"
     compiler = shutil.which("nvcc")
     if compiler is None:
         raise RuntimeError(

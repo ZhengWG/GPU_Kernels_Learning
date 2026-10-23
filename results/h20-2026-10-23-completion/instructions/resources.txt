@@ -1,0 +1,28 @@
+
+Fatbin elf code:
+================
+arch = sm_90a
+code version = [1,8]
+host = linux
+compile_size = 64bit
+identifier = /workspace/GPU_Kernels_Learning/kernels/gemm/hopper/hopper.cu 
+
+Resource usage:
+ Common:
+  GLOBAL:0
+
+Fatbin elf code:
+================
+arch = sm_90a
+code version = [1,8]
+host = linux
+compile_size = 64bit
+identifier = /workspace/GPU_Kernels_Learning/kernels/gemm/hopper/hopper.cu
+
+Resource usage:
+ Common:
+  GLOBAL:0
+ Function _Z13hopper_kernelILb0EEvPK6__halfS2_Pfii14CUtensorMap_stS4_:
+  REG:32 STACK:0 SHARED:3328 LOCAL:0 CONSTANT[0]:896 TEXTURE:0 SURFACE:0 SAMPLER:0
+ Function _Z13hopper_kernelILb1EEvPK6__halfS2_Pfii14CUtensorMap_stS4_:
+  REG:30 STACK:0 SHARED:3336 LOCAL:0 CONSTANT[0]:896 TEXTURE:0 SURFACE:0 SAMPLER:0

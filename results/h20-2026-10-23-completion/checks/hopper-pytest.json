@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/opt/sglang/bin/python3",
+    "-m",
+    "pytest",
+    "kernels/gemm/hopper",
+    "-q",
+    "-x"
+  ],
+  "utc": "2026-10-23T06:36:53.246658+00:00",
+  "returncode": 0,
+  "log": "hopper-pytest.txt"
+}

@@ -14,10 +14,11 @@ ROOT = Path(__file__).resolve().parents[1]
 SUITES = {
     "basics": "kernels/basics/vector_add",
     "classic": "kernels/operators/classic",
-    "dropout": "kernels/operators/dropout_philox",
     "triton-softmax": "kernels/operators/triton_softmax",
+    "dropout": "kernels/operators/dropout_philox",
     "gemm": "kernels/gemm/stages",
     "gemm-scheduling": "kernels/gemm/scheduling",
+    "hopper": "kernels/gemm/hopper",
     "attention": "kernels/attention/forward",
     "attention-advanced": "kernels/attention/advanced",
     "attention-fused": "kernels/attention/fused_training",
