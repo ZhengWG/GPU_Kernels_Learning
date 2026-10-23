@@ -20,6 +20,7 @@ SUITES = {
     "gemm-scheduling": "kernels/gemm/scheduling",
     "attention": "kernels/attention/forward",
     "attention-advanced": "kernels/attention/advanced",
+    "attention-fused": "kernels/attention/fused_training",
 }
 
 

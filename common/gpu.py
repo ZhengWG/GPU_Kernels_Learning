@@ -109,7 +109,9 @@ def output_like(shape, inputs, out=None, dtype=torch.float32):
     if tuple(out.shape) != tuple(shape) or out.device != inputs[0].device:
         raise ValueError("output shape/device mismatch")
     if any(
-        out.untyped_storage().data_ptr() == t.untyped_storage().data_ptr()
+        out.untyped_storage().nbytes() > 0
+        and t.untyped_storage().nbytes() > 0
+        and out.untyped_storage().data_ptr() == t.untyped_storage().data_ptr()
         for t in inputs
     ):
         raise ValueError("output must have separate storage")

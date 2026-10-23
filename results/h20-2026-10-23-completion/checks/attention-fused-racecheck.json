@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/usr/local/cuda/bin/compute-sanitizer",
+    "--tool",
+    "racecheck",
+    "--error-exitcode",
+    "1",
+    "/opt/sglang/bin/python3",
+    "-m",
+    "pytest",
+    "kernels/attention/fused_training",
+    "-q",
+    "-x"
+  ],
+  "utc": "2026-10-23T06:41:09.270686+00:00",
+  "returncode": 0,
+  "log": "attention-fused-racecheck.txt"
+}

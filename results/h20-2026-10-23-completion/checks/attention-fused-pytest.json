@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/opt/sglang/bin/python3",
+    "-m",
+    "pytest",
+    "kernels/attention/fused_training",
+    "-q",
+    "-x"
+  ],
+  "utc": "2026-10-23T06:38:33.008963+00:00",
+  "returncode": 0,
+  "log": "attention-fused-pytest.txt"
+}
