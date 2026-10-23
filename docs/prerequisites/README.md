@@ -12,11 +12,11 @@
 
 | 章节 | 读完能回答什么 | 何时需要 |
 | --- | --- | --- |
-| [从 Python 到 C++](01-python-to-cpp.md) | 指针是什么？数组长度在哪里？GPU 函数如何启动？ | 第一个 CUDA 实验前 |
+| [从 Python 到 C++](01-python-to-cpp.md) | 指针是什么？线程怎样从块号、块内编号找到元素？尾部如何跳过？ | 第一个 CUDA 实验前 |
 | [张量与内存布局](02-tensors-and-layout.md) | shape 和 stride 有什么区别？转置一定拷贝吗？ | 所有算子 |
 | [计算所需的数学](03-math-for-kernels.md) | GEMM 的三个维度是什么？Softmax 沿哪一维计算？ | GEMM / Attention 前 |
-| [浮点数与误差](04-floating-point.md) | 为什么两份正确实现也可能结果不同？ | 写正确性测试前 |
-| [线程与 GPU 执行](../hardware/execution.md) | thread、warp、block、SM 如何对应？ | CUDA 入门 |
+| [浮点数与误差](04-floating-point.md) | atol/rtol 如何判断每个结果？零附近和特殊值怎样处理？ | 写正确性测试前 |
+| [线程与 GPU 执行](../hardware/execution.md) | thread、warp、block、SM 如何对应？驻留和可执行有何区别？ | CUDA 入门 |
 | [存储与数据访问](../hardware/memory.md) | 连续读取为什么有帮助？共享内存何时有用？ | 转置与 GEMM 前 |
 | [同步与异步](05-synchronization.md) | 线程、CPU 和不同任务分别如何等待？ | 归约与计时前 |
 | [性能判断](../methodology/performance-basics.md) | 慢在搬运、计算还是启动？ | 首次优化前 |

@@ -67,7 +67,30 @@ if (n > 0) {
 }
 ```
 
-`__global__` 表示可被启动的 GPU 函数；`<<< >>>` 指定线程如何分组。每个线程运行同一份代码，用自己的编号选择一个元素。启动返回不表示计算已经完成。语法与执行规则见 [NVIDIA CUDA C++ 入门](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/intro-to-cuda-cpp.html)。
+`__global__` 表示这份函数在 GPU 上执行；这里由主机启动。`<<<blocks, threads>>>` 的第一个数是块的个数，第二个数是每块线程数。每个线程都跑同一份函数体，通过内置变量取得自己的位置，不用把编号写进参数：
+
+| 变量 | 白话 |
+| --- | --- |
+| `blockIdx.x` | 当前线程在第几块，从 0 计 |
+| `blockDim.x` | 每块有多少线程，等于上面的 `threads` |
+| `threadIdx.x` | 当前线程在块内的编号，从 0 计到 `blockDim.x - 1` |
+
+同一块内的线程有相同的 `blockIdx.x`，各自的 `threadIdx.x` 不同。下一块的 `threadIdx.x` 又从 0 开始；本次启动中各块的 `blockDim.x` 相同。
+
+因此 `i = blockIdx.x * blockDim.x + threadIdx.x`：先跳过前面整块占掉的下标，再加上自己在块里的位置，得到要处理的元素。`.x` 取第一维；这次启动只设置了这一维。
+
+```text
+原理示意：10 个元素，每块 4 个线程，公式与上文相同
+
+块 0：i = 0×4 + threadIdx.x → 0, 1, 2, 3
+块 1：i = 1×4 + threadIdx.x → 4, 5, 6, 7
+块 2：i = 2×4 + threadIdx.x → 8, 9, 10, 11
+10 和 11 不小于 n，这两个线程不读写。
+```
+
+`(n + threads - 1) / threads` 是整数除法做的向上取整。10 个元素、每块 4 线程得到 3 块，一共 12 个线程；最后一块多出来的线程用 `i < n` 跳过。启动那一行返回时，kernel 通常还没算完。语法与执行规则见 [NVIDIA CUDA C++ 入门](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/intro-to-cuda-cpp.html)。
+
+这里的 `int` 例子限定小尺寸。输入变大时，也要检查编号乘法、向上取整和 stride 乘法的中间结果能否装下；只把最后接收结果的变量换成 64 位还不够。[Triton Softmax 的大偏移回归](../../kernels/operators/triton_softmax/README.md)展示了仅 51 个逻辑元素也会超出 32 位寻址范围的实际例子。
 
 ## 暂时只认识这些进阶写法
 
@@ -82,12 +105,14 @@ if (n > 0) {
 
 1. 四个 `float` 占多少字节？`a[4]` 是否有效？
 2. `n = 1000`、每块 256 个线程，需要几个块？为什么还需要 `i < n`？
+3. 块 0 和块 1 能否都有 `threadIdx.x == 5` 的线程？它们如何区别自己负责的元素？
 
 <details>
 <summary>参考答案</summary>
 
 1. 16 字节；四元素数组的有效索引是 0 到 3。
 2. 四个块，共 1024 个线程；最后 24 个线程不能访问数组。
+3. 可以。各块的块内编号从 0 重复计数，公式还要乘上不同的 `blockIdx.x`，两者的全局元素编号不同。
 
 </details>
 
