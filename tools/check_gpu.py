@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SUITES = {
     "basics": "kernels/basics/vector_add",
     "classic": "kernels/operators/classic",
+    "triton-softmax": "kernels/operators/triton_softmax",
     "gemm": "kernels/gemm/stages",
     "gemm-scheduling": "kernels/gemm/scheduling",
     "attention": "kernels/attention/forward",

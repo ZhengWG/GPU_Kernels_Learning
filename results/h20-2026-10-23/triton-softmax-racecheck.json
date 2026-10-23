@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/usr/local/cuda/bin/compute-sanitizer",
+    "--tool",
+    "racecheck",
+    "--error-exitcode",
+    "1",
+    "/opt/sglang/bin/python3",
+    "-m",
+    "pytest",
+    "kernels/operators/triton_softmax",
+    "-q",
+    "-x"
+  ],
+  "utc": "2026-10-23T02:42:02.100928+00:00",
+  "returncode": 0,
+  "log": "triton-softmax-racecheck.txt"
+}

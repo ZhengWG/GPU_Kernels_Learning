@@ -6,6 +6,10 @@ GPU 为 NVIDIA H20，SM90、78 SM；CUDA 13.0.48、驱动 570.124.06、Python 3.
 
 资源名、UID、镜像摘要与清理状态见 [execution.json](execution.json)，初始环境见 [environment.json](environment.json)。
 
+## Triton Softmax
+
+[实验说明](../../kernels/operators/triton_softmax/README.md)，34 个 GPU 测试，三种 Sanitizer 均为 0 错误，racecheck 为 0 warnings。`triton-softmax-{pytest,memcheck,racecheck,synccheck}` 保存命令与日志；[`triton-softmax.json`](triton-softmax.json) 保存 12 组形状/dtype/stride 的完整计时、容差与源码 hash。
+
 ## GEMM 调度
 
 [实验说明](../../kernels/gemm/scheduling/README.md)，21 个 GPU 测试，三种 Sanitizer 均为 0 错误，racecheck 为 0 warnings。`gemm-scheduling-{pytest,memcheck,racecheck,synccheck}` 保存命令与日志；[`gemm-scheduling.json`](gemm-scheduling.json) 保存各策略的全部计时与源码 hash。复现入口为 `tools/check_gpu.py --suite gemm-scheduling` 和 `python3 -m kernels.gemm.scheduling.benchmark --output results/local/gemm-scheduling.json`。
