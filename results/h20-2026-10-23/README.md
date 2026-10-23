@@ -6,6 +6,10 @@ GPU 为 NVIDIA H20，SM90、78 SM；CUDA 13.0.48、驱动 570.124.06、Python 3.
 
 资源名、UID、镜像摘要与清理状态见 [execution.json](execution.json)，初始环境见 [environment.json](environment.json)。
 
+## GEMM 调度
+
+[实验说明](../../kernels/gemm/scheduling/README.md)，21 个 GPU 测试，三种 Sanitizer 均为 0 错误，racecheck 为 0 warnings。`gemm-scheduling-{pytest,memcheck,racecheck,synccheck}` 保存命令与日志；[`gemm-scheduling.json`](gemm-scheduling.json) 保存各策略的全部计时与源码 hash。复现入口为 `tools/check_gpu.py --suite gemm-scheduling` 和 `python3 -m kernels.gemm.scheduling.benchmark --output results/local/gemm-scheduling.json`。
+
 ## Attention
 
 [实验说明与复现命令](../../kernels/attention/advanced/README.md)。36 个 GPU 测试对照独立 FP64 reference，覆盖手写反向、显式 dropout、GQA、causal、packed/paged KV 和 split-KV。原始日志 `attention-advanced-{pytest,memcheck,racecheck,synccheck}.txt` 及同名 JSON 记录命令、UTC 和退出码。三种 Sanitizer 均为 0 错误，racecheck 为 0 warnings。cuBLAS 首次反向提示创建 primary context，是参考计算的初始化提示，保留在日志中。

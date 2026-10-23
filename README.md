@@ -215,7 +215,8 @@ GPU_Kernels_Learning/
 - [x] 在实际 H20 上验证首批环境，记录设备参数。
 - [x] 完成连续 FP32 的转置、行求和和 Softmax 基础实验。
 - [x] 完成首批 GEMM 优化链与 Attention 前向 GPU 实验。
-- [ ] 扩展 GEMM 高级调度、Attention 反向和分页等 GPU 实验。
+- [x] 验证 FP32 GEMM 高级调度及 Attention 反向、显式 dropout、packed/paged KV 和 split-KV。
+- [ ] 扩展低精度进阶路径、融合反向和架构特化。
 - [ ] 完成经典算子 GPU 实验和 H20 上游性能复现。
 - B 系列设备验证：本轮跳过，另行安排。
 
