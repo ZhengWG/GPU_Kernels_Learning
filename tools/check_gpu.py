@@ -16,6 +16,7 @@ SUITES = {
     "classic": "kernels/operators/classic",
     "gemm": "kernels/gemm/stages",
     "attention": "kernels/attention/forward",
+    "attention-advanced": "kernels/attention/advanced",
 }
 
 

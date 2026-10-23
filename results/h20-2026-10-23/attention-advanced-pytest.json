@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/opt/sglang/bin/python3",
+    "-m",
+    "pytest",
+    "kernels/attention/advanced",
+    "-q",
+    "-x"
+  ],
+  "utc": "2026-10-23T02:31:13.732997+00:00",
+  "returncode": 0,
+  "log": "attention-advanced-pytest.txt"
+}

@@ -1,0 +1,22 @@
+# H20 第二批实测：2026-10-23
+
+GPU 为 NVIDIA H20，SM90、78 SM；CUDA 13.0.48、驱动 570.124.06、Python 3.12.3、PyTorch 2.14.1+cu130。与[首批](../h20-2026-10-22/README.md)使用相同镜像摘要，但重新检查空闲卡、创建临时 Pod 和查询环境。B 系列本轮跳过。
+
+运行在 kubectl context `default`、namespace `aicloud`、节点 `gpulingjun010013003163.et117`。只借用 UUID `GPU-d4dfec14-42a9-c995-53c7-2348fa6009b1`，两条 visible-device env 均限定此 UUID，调度 GPU 数量为 0；借卡模式不代表通过调度器独占。开始时该卡 4 MiB、无计算进程，其他卡上的业务保持运行。未锁频/功率，结果仅适用于记录的输入与设备条件。
+
+资源名、UID、镜像摘要与清理状态见 [execution.json](execution.json)，初始环境见 [environment.json](environment.json)。
+
+## Attention
+
+[实验说明与复现命令](../../kernels/attention/advanced/README.md)。36 个 GPU 测试对照独立 FP64 reference，覆盖手写反向、显式 dropout、GQA、causal、packed/paged KV 和 split-KV。原始日志 `attention-advanced-{pytest,memcheck,racecheck,synccheck}.txt` 及同名 JSON 记录命令、UTC 和退出码。三种 Sanitizer 均为 0 错误，racecheck 为 0 warnings。cuBLAS 首次反向提示创建 primary context，是参考计算的初始化提示，保留在日志中。
+
+[`attention-advanced.json`](attention-advanced.json) 保存每组全部 7 个样本、代码 SHA256、基准命令与基线范围。base commit 是该次运行前已有的提交，未提交源码以逐文件 hash 精确绑定。不要把 composed autograd 基线当作融合 SDPA backward。
+
+```bash
+python3 tools/probe_gpu.py --output results/local/environment.json
+python3 tools/check_gpu.py --suite attention-advanced --output-dir results/local
+python3 tools/check_gpu.py --suite attention-advanced --sanitizer memcheck --output-dir results/local
+python3 tools/check_gpu.py --suite attention-advanced --sanitizer racecheck --output-dir results/local
+python3 tools/check_gpu.py --suite attention-advanced --sanitizer synccheck --output-dir results/local
+GKL_BASE_COMMIT=$(git rev-parse HEAD) python3 -m kernels.attention.advanced.benchmark --output results/local/attention-advanced.json
+```

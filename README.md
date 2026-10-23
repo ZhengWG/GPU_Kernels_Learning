@@ -70,7 +70,7 @@ python3 -m kernels.basics.vector_add.run
 python3 tools/check_gpu.py --suite all
 ```
 
-首批四组实验共 220 个 GPU 测试通过，各实验另附 Sanitizer、计时、参考精度与支持范围。
+首批四组实验共 220 个 GPU 测试通过；[第二批进阶 Attention](kernels/attention/advanced/README.md)新增 36 个测试，覆盖反向、显式 dropout、packed/paged KV 和 split-KV。各实验另附 Sanitizer、计时、参考精度与支持范围。
 
 ![H20 实际测量：向量相加、转置、GEMM 与 Attention](results/h20-2026-10-22/figures/overview.svg)
 

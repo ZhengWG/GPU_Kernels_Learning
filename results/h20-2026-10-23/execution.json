@@ -1,0 +1,16 @@
+{
+  "model": {
+    "name": "debug-pengyu-kernels-1023",
+    "uid": "ebf184da-a733-47d6-b332-384e6fc9bb30",
+    "creationTimestamp": "2026-10-23T02:25:55Z"
+  },
+  "mds": {
+    "name": "debug-pengyu-kernels-1023",
+    "uid": "7ca5cfd4-f5ef-47b0-b58c-be5b478bdf0c",
+    "creationTimestamp": "2026-10-23T02:25:55Z"
+  },
+  "pod": "debug-pengyu-kernels-1023-dc7d-default-0",
+  "node": "gpulingjun010013003163.et117",
+  "image": "acr-sh-ant-registry-vpc.cn-shanghai.cr.aliyuncs.com/sglang/deepep-base:2d840b26-20261008145719",
+  "image_id": "acr-sh-ant-registry-vpc.cn-shanghai.cr.aliyuncs.com/sglang/deepep-base@sha256:3d76f74bb16d0b385530c59dc3a757c2df01b31021f60f270d90726cc541bd65"
+}
