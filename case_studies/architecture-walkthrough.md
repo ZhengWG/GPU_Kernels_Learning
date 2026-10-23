@@ -1,6 +1,6 @@
 # 从线程分工读到数据交接：三条固定源码路径
 
-**每次只选一条路径，记录谁写、谁读、何时释放。** 前置：[Hopper](../docs/hardware/hopper-pipeline.md)、[SM100](../docs/hardware/blackwell-matmul.md)、[调度与输出](../lessons/03-gemm/05-scheduling-and-output.md)。提交号及文件摘要沿用 [sources.json](sources.json)，未编译或运行上游 kernel。
+**每次只选一条路径，记录谁写、谁读、何时释放。** 前置：[Hopper](../docs/hardware/hopper-pipeline.md)、[SM100](../docs/hardware/blackwell-matmul.md)、[调度与输出](../lessons/03-gemm/05-scheduling-and-output.md)。提交号及文件摘要沿用 [sources.json](sources.json)。本页以阅读题为主；代表性 SM90 路径另有 [H20 实测](h20-reproduction.md)，SM100 实机验证本轮跳过。
 
 ## 1. DeepGEMM SM90：搬运组与计算组
 

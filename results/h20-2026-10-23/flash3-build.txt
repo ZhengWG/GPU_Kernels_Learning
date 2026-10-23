@@ -1,0 +1,18 @@
+Looking in indexes: https://pypi.antfin-inc.com/simple
+Processing ./.
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: flash_attn_3
+  Building wheel for flash_attn_3 (pyproject.toml): started
+  Building wheel for flash_attn_3 (pyproject.toml): still running...
+  Building wheel for flash_attn_3 (pyproject.toml): still running...
+  Building wheel for flash_attn_3 (pyproject.toml): still running...
+  Building wheel for flash_attn_3 (pyproject.toml): finished with status 'done'
+  Created wheel for flash_attn_3: filename=flash_attn_3-3.0.0-cp310-abi3-linux_x86_64.whl size=2952109 sha256=f74243617a1d1e2ecff4f51c642c7bf6efc5910779c82b25304878ad55550d57
+  Stored in directory: /tmp/pip-ephem-wheel-cache-k6v3qyku/wheels/5e/76/5f/9c6ca79ae6e4283535eb45913cebc65d084a6ce7ac7ba774b1
+Successfully built flash_attn_3
+Installing collected packages: flash_attn_3
+Successfully installed flash_attn_3-3.0.0
+
+[notice] A new release of pip is available: 26.2.1 -> 26.2.2
+[notice] To update, run: pip install --upgrade pip

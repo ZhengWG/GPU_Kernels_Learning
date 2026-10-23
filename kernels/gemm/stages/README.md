@@ -64,4 +64,4 @@ FP32 对照禁用 TF32，FP16 对照禁用低精度归约，均输出 FP32；FP1
 
 [静态指令摘要](../../../results/h20-2026-10-22/gemm-instructions.json)确认 async 含 LDGSTS，wmma 含 HMMA。它是反汇编中的静态指令位置计数，不是执行次数或吞吐量；正确性测试另行执行对应版本。
 
-继续对照[资源预算](../../../docs/hardware/resource-budget.md)与[调度理论](../../../lessons/03-gemm/05-scheduling-and-output.md)。split-K、grouped/persistent、Hopper TMA/WGMMA 和上游 DeepGEMM 性能复现仍待增加；当前理论解释不等于这些路径已经实现。
+继续对照[资源预算](../../../docs/hardware/resource-budget.md)与[调度理论](../../../lessons/03-gemm/05-scheduling-and-output.md)。[高级调度](../scheduling/README.md)已提供 split-K、grouped/persistent 的实际 CUDA 实验；[DeepGEMM 复现](../../../case_studies/h20-reproduction.md)补充 H20 的 TMA/WGMMA 上游执行证据，区别于本目录的 WMMA/cp.async 教学实现。

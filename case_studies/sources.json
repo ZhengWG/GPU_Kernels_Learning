@@ -1,6 +1,6 @@
 {
   "reviewed_on": "2026-10-11",
-  "status": "source-reviewed; not built or GPU-tested",
+  "status": "source-reviewed; selected SM90 paths GPU-tested; see per-repository validation",
   "repositories": [
     {
       "repository": "deepseek-ai/DeepGEMM",
@@ -34,7 +34,13 @@
           "path": "tests/test_fp8_fp4.py",
           "sha256": "3f0f930f31948306cdc6cae989bf61c51b4b8d04e49df54da40cc7d0109e0c5a"
         }
-      ]
+      ],
+      "gpu_validation": {
+        "date": "2026-10-23",
+        "device": "NVIDIA H20 (SM90)",
+        "report": "h20-reproduction.md",
+        "scope": "selected FP8/BF16 GEMM paths"
+      }
     },
     {
       "repository": "Dao-AILab/flash-attention",
@@ -72,7 +78,13 @@
           "path": "hopper/mainloop_fwd_sm90_tma_gmma_ws.hpp",
           "sha256": "4c39acafad4acc8931a873037c223dfc6ecfd1ede3af38c75ef3608acac8afdb"
         }
-      ]
+      ],
+      "gpu_validation": {
+        "date": "2026-10-23",
+        "device": "NVIDIA H20 (SM90)",
+        "report": "h20-reproduction.md",
+        "scope": "hopper FP16/BF16 D=64 forward and decode split-KV"
+      }
     },
     {
       "repository": "NVlabs/SOLAR",

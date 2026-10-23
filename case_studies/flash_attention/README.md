@@ -1,6 +1,6 @@
 # FlashAttention：在源码里找回 m、l、u
 
-阅读版本：`94e22c906678e5483fa0e9e24d8e787bc2c0ed4c`。已核对选定文件；未构建或 GPU 验证。前置：[逐块 Softmax](../../lessons/04-attention/01-online-softmax.md)与[分块 Attention](../../lessons/04-attention/02-tiled-attention.md)。
+阅读版本：`94e22c906678e5483fa0e9e24d8e787bc2c0ed4c`。已核对选定文件；2026-10-23 已构建 `hopper/` 并在 H20 验证 D=64 的 FP16/BF16 前向与 Decode split-KV，见[实测](../h20-reproduction.md)。本次没有运行下文的 SM100/CuTe DSL 分支。前置：[逐块 Softmax](../../lessons/04-attention/01-online-softmax.md)与[分块 Attention](../../lessons/04-attention/02-tiled-attention.md)。
 
 ## 先读较短的 C++ Softmax
 

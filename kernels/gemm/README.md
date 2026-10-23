@@ -4,4 +4,4 @@
 
 状态：[五阶段 CUDA 实验](stages/README.md) 已在 H20 完成编译、正确性、三种 Sanitizer 和性能测量。
 
-已保留直接计算、共享内存、寄存器复用、异步双缓冲和 FP16 WMMA，支持尾块并按相同输入/输出精度对照 torch.mm。布局进一步优化、TMA/WGMMA、高级调度与上游复现仍待补充。
+已保留直接计算、共享内存、寄存器复用、异步双缓冲和 FP16 WMMA，支持尾块并按相同输入/输出精度对照 torch.mm。TMA/WGMMA 通过[固定 DeepGEMM 版本的 H20 复现](../../case_studies/h20-reproduction.md)连接到实际生成指令；独立教学版 TMA/WGMMA 与更多布局仍可后续扩展。

@@ -1,6 +1,6 @@
 # DeepGEMM：把分块、缩放和等待放回源码
 
-阅读版本：`057ca5964aae0879ff2e0eb71ee05a3cb0ba3df7`。已核对选定文件与关键实现，未编译或在 GPU 运行。来源记录见 [sources.json](../sources.json)。
+阅读版本：`057ca5964aae0879ff2e0eb71ee05a3cb0ba3df7`。已核对选定文件与关键实现；2026-10-23 已构建并在 H20 验证 FP8/BF16 NT 代表性路径，见[实测与 TMA/WGMMA 证据](../h20-reproduction.md)。来源记录见 [sources.json](../sources.json)。
 
 前置：[分块](../../lessons/03-gemm/01-tiling.md)、[流水线](../../lessons/03-gemm/02-tensor-core-and-pipeline.md)、[低精度](../../lessons/03-gemm/04-low-precision.md)。本次只跟踪 SM90 的一条 FP8 路径。
 

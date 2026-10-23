@@ -1,6 +1,6 @@
 # 源码阅读：从课堂公式到固定版本
 
-这些是源码阅读记录，不是性能复现报告。提交号与核对过的文件摘要保存在 [sources.json](sources.json)，所有案例链接固定到对应 commit。
+本目录保留固定版本源码阅读，并补充 [H20 上游实测](h20-reproduction.md)。DeepGEMM 的 FP8/BF16 GEMM 与 FlashAttention-3 的代表性 SM90 前向已构建、验证和计时；SOLAR、KDA/KDA-Pilot 仍为源码阅读。提交号与文件摘要保存在 [sources.json](sources.json)，所有源码链接固定到对应 commit。
 
 | 案例 | 先完成的理论 | 本轮产出 |
 | --- | --- | --- |

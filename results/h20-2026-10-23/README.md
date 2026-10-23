@@ -4,7 +4,24 @@ GPU 为 NVIDIA H20，SM90、78 SM；CUDA 13.0.48、驱动 570.124.06、Python 3.
 
 运行在 kubectl context `default`、namespace `aicloud`、节点 `gpulingjun010013003163.et117`。只借用 UUID `GPU-d4dfec14-42a9-c995-53c7-2348fa6009b1`，两条 visible-device env 均限定此 UUID，调度 GPU 数量为 0；借卡模式不代表通过调度器独占。开始时该卡 4 MiB、无计算进程，其他卡上的业务保持运行。未锁频/功率，结果仅适用于记录的输入与设备条件。
 
-资源名、UID、镜像摘要与清理状态见 [execution.json](execution.json)，初始环境见 [environment.json](environment.json)。
+资源名、UID、镜像摘要与已完成的清理状态见 [execution.json](execution.json)，初始环境见 [environment.json](environment.json)，结束快照见 [environment-after.json](environment-after.json)。只删除本次创建且核对 UID 的 Model/mds，并回查两者及 Pod 均不存在。
+
+## 最终回归与上游复现
+
+`all-pytest.txt` 与同名 JSON 记录最终回归：**311 passed**。其中第二批新增 91 个测试，七组实验的基准和正确性范围分别声明。
+
+[上游分析](../../case_studies/h20-reproduction.md)与[独立构建命令](../../environments/upstream-h20/README.md)对应下列证据：
+
+| 文件 | 内容 |
+| --- | --- |
+| deepgemm-build-initial.txt / deepgemm-deps.txt / deepgemm-build.txt | 缺少 libdw 头文件的初次失败、安装依赖、成功源码构建 |
+| deepgemm-build.json / flash3-build.json / flash3-build.txt | 构建命令、flags、commit 与退出码 |
+| deepgemm.json / deepgemm-run.txt | 4 组 FP8/BF16 NT，独立精度参考、源码/二进制 hash、编译加载日志与 7 轮计时 |
+| flash3.json / flash3-run.txt | 8 组 FP16/BF16 前向，含 Decode 1/16 分片与 SDPA 对照 |
+| deepgemm-instructions.json | 进程退出后读取完整 JIT cache，TMA/WGMMA/mbarrier 静态位置及 PTX/CUBIN 摘要 |
+| deepgemm-memcheck.* / flash3-memcheck.* / upstream-checks.json | 上游各组独立正确性检查、memcheck 0 errors、命令与退出码 |
+
+两套上游环境通过 `PYTHONPATH` 指向各自 `pip --target` 目录；没有修改预装 PyTorch 或替换基础镜像中的包。上游共 12 组输入的检查不计入 311 个 pytest，也不代表通过全部上游测试。
 
 ## Triton Softmax
 

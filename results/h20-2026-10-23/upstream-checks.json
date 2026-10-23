@@ -1,0 +1,83 @@
+[
+  {
+    "command": [
+      "/opt/sglang/bin/python3",
+      "-m",
+      "tools.reproduce_upstream",
+      "--project",
+      "flash3",
+      "--checkout",
+      "/workspace/upstream/flash-attention",
+      "--installation",
+      "/workspace/upstream-env/flash3-split",
+      "--output",
+      "/workspace/GPU_Kernels_Learning/results/h20-2026-10-23/flash3.json"
+    ],
+    "env": {
+      "PYTHONPATH": "/workspace/upstream-env/flash3-split",
+      "GKL_BASE_COMMIT": "7ce06d8",
+      "DG_JIT_CACHE_DIR": "/workspace/deepgemm-cache"
+    },
+    "utc": "2026-10-23T02:53:14.334254+00:00",
+    "returncode": 0,
+    "log": "flash3-run.txt"
+  },
+  {
+    "command": [
+      "compute-sanitizer",
+      "--tool",
+      "memcheck",
+      "--error-exitcode",
+      "1",
+      "/opt/sglang/bin/python3",
+      "-m",
+      "tools.reproduce_upstream",
+      "--project",
+      "deepgemm",
+      "--checkout",
+      "/workspace/upstream/DeepGEMM",
+      "--installation",
+      "/workspace/upstream-env/deepgemm",
+      "--output",
+      "/workspace/GPU_Kernels_Learning/results/h20-2026-10-23/deepgemm-memcheck.json",
+      "--check-only"
+    ],
+    "env": {
+      "PYTHONPATH": "/workspace/upstream-env/deepgemm",
+      "GKL_BASE_COMMIT": "7ce06d8",
+      "DG_JIT_CACHE_DIR": "/workspace/deepgemm-cache"
+    },
+    "utc": "2026-10-23T02:53:19.654917+00:00",
+    "returncode": 0,
+    "log": "deepgemm-memcheck.txt"
+  },
+  {
+    "command": [
+      "compute-sanitizer",
+      "--tool",
+      "memcheck",
+      "--error-exitcode",
+      "1",
+      "/opt/sglang/bin/python3",
+      "-m",
+      "tools.reproduce_upstream",
+      "--project",
+      "flash3",
+      "--checkout",
+      "/workspace/upstream/flash-attention",
+      "--installation",
+      "/workspace/upstream-env/flash3-split",
+      "--output",
+      "/workspace/GPU_Kernels_Learning/results/h20-2026-10-23/flash3-memcheck.json",
+      "--check-only"
+    ],
+    "env": {
+      "PYTHONPATH": "/workspace/upstream-env/flash3-split",
+      "GKL_BASE_COMMIT": "7ce06d8",
+      "DG_JIT_CACHE_DIR": "/workspace/deepgemm-cache"
+    },
+    "utc": "2026-10-23T02:53:53.059954+00:00",
+    "returncode": 0,
+    "log": "flash3-memcheck.txt"
+  }
+]
