@@ -1,6 +1,6 @@
 # 04 Attention
 
-状态：理论 v1、[三阶段前向](../../kernels/attention/forward/README.md)和[反向/分页/split-KV CUDA 实验](../../kernels/attention/advanced/README.md)已提供并完成 H20 验证，另有[固定 FlashAttention-3 Hopper 前向](../../case_studies/h20-reproduction.md)。进阶教学路径目前为 FP32，融合低内存反向仍待扩展；B 系列实机验证本轮跳过。
+状态：理论 v1、[三阶段前向](../../kernels/attention/forward/README.md)、[反向/分页/split-KV](../../kernels/attention/advanced/README.md)及[低内存融合反向](../../kernels/attention/fused_training/README.md)均已完成 H20 验证。融合反向支持 FP32/FP16/BF16、非连续布局和设备 Philox dropout，分页路径限定 FP32。另有[固定 FlashAttention-3 Hopper 前向](../../case_studies/h20-reproduction.md)。B 系列实机验证本轮跳过。
 
 1. [逐块 Softmax](01-online-softmax.md)：最大值变化时修正旧分母。
 2. [分块融合 Attention](02-tiled-attention.md)：维护加权和，省去完整分数矩阵的存储。

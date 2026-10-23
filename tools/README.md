@@ -44,10 +44,12 @@ python3 tools/check_classic_operators.py
 ## 实际 GPU 工具
 
 - [probe_gpu.py](probe_gpu.py)：编译 [device_info.cu](device_info.cu)，记录设备资源、UUID、驱动、Toolkit、Python 包及实际占用快照。
-- [check_gpu.py](check_gpu.py)：运行 GPU pytest，支持 `--suite basics/classic/triton-softmax/gemm/gemm-scheduling/attention/attention-advanced/all` 和 `--sanitizer memcheck/racecheck/synccheck`，将命令、退出码与输出保存到 `--output-dir`。没有可用 CUDA 时明确失败；全量运行需要 Triton。
+- [check_gpu.py](check_gpu.py)：运行 GPU pytest，支持 `--suite basics/classic/dropout/triton-softmax/gemm/gemm-scheduling/hopper/attention/attention-advanced/attention-fused/all` 和 `--sanitizer memcheck/racecheck/synccheck`，将命令、退出码与输出保存到 `--output-dir`。没有可用 CUDA 时明确失败；全量运行需要 SM90a 与 Triton。
 - [profile_sdpa.py](profile_sdpa.py)：对计时中的 Attention 输入记录 PyTorch operator 分派，区分 efficient/cuDNN 等实际路径，不把采集时间当作正常 kernel 延迟。
 - [common/gpu.py](../common/gpu.py)：CUDA C++ 编译缓存、当前 stream 传递、CUDA Graph 计时和 JSON 原始结果。
 - [plot_gpu_results.py](plot_gpu_results.py)：从四份实际结果生成 SVG，保存输入摘要与 Matplotlib 版本；仅重新绘图需要 Matplotlib，当前验证版本为 3.11.2。
 - [reproduce_upstream.py](reproduce_upstream.py)：校验固定上游 checkout 与 import 来源，运行 DeepGEMM/FlashAttention-3 的代表性正确性、独立参考及计时。用 `python3 -m tools.reproduce_upstream` 运行，隔离构建与完整命令见[环境说明](../environments/upstream-h20/README.md)。
 
 运行命令和已验证环境见[快速开始](../docs/setup/README.md)。GPU 检查需要 GPU 版 PyTorch、pytest、CUDA Toolkit 和主机 C++ 编译器；它们不属于 `check_all.py` 的标准库依赖。
+
+[plot_completion_results.py](plot_completion_results.py) 绘制低内存 Attention 的时间/存储取舍和独立 Hopper 搬运对照，保存原始数据/脚本摘要；输入为同目录的 `attention-fused.json` 与 `hopper.json`，需 Matplotlib。

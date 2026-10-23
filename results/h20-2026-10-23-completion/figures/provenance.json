@@ -1,0 +1,9 @@
+{
+  "matplotlib": "3.11.2",
+  "sha256": {
+    "results/h20-2026-10-23-completion/attention-fused.json": "df36a4e7eb37143b3ce7e2774f34383ca5a16392f71c9b04068349eea6383b8d",
+    "results/h20-2026-10-23-completion/hopper.json": "3c8188e6fe2e198e55f066c3d7e8b793ce6c8521768ab22bc08af5fbefacfca9",
+    "tools/plot_completion_results.py": "3465ff73a866c5eaf5f880862c71c250cfa3d0c90332a3588fafec0fb599fbac"
+  },
+  "scope": "CUDA graph device-call medians; warm inputs; excludes host dispatch/build/allocation"
+}

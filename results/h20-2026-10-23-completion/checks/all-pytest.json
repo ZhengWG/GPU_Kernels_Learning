@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/opt/sglang/bin/python3",
+    "-m",
+    "pytest",
+    "kernels/basics/vector_add",
+    "kernels/operators/classic",
+    "kernels/operators/triton_softmax",
+    "kernels/operators/dropout_philox",
+    "kernels/gemm/stages",
+    "kernels/gemm/scheduling",
+    "kernels/gemm/hopper",
+    "kernels/attention/forward",
+    "kernels/attention/advanced",
+    "kernels/attention/fused_training",
+    "-q",
+    "-x"
+  ],
+  "utc": "2026-10-23T06:47:25.639020+00:00",
+  "returncode": 0,
+  "log": "all-pytest.txt"
+}

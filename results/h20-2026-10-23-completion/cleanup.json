@@ -1,0 +1,42 @@
+{
+  "utc": "2026-10-23T06:57:30.615861+00:00",
+  "ownership_verified": true,
+  "model_delete_requested_utc": "2026-10-23T06:56:44Z",
+  "records": [
+    {
+      "kind": "model",
+      "exists": false,
+      "uid": null,
+      "deletionTimestamp": null
+    },
+    {
+      "kind": "mds",
+      "exists": true,
+      "uid": "ffe0cd0f-43be-47a2-9d12-3101ff17dd16",
+      "deletionTimestamp": null
+    },
+    {
+      "command": [
+        "kubectl",
+        "--request-timeout=60s",
+        "delete",
+        "mds",
+        "debug-pengyu-kernels-fused-1023",
+        "--wait=false"
+      ],
+      "returncode": 0,
+      "stdout": "modeldeploystrategy.cores.infernex.io \"debug-pengyu-kernels-fused-1023\" deleted\n",
+      "stderr": ""
+    },
+    {
+      "pods": []
+    }
+  ],
+  "complete": true,
+  "final_verification": {
+    "model_absent": true,
+    "mds_absent": true,
+    "pod_count": 0,
+    "utc": "2026-10-23T06:57:54.733865+00:00"
+  }
+}

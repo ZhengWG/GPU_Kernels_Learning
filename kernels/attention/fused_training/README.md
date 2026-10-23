@@ -41,8 +41,9 @@ dropout 的逻辑 draw 编号固定为 `offset+(((b×Hq+h)×Lq+i)×Lk+j)`，包�
 from kernels.attention.fused_training.run import forward, backward, prepare
 
 workspace = prepare(q, k, v)
-out, state = forward(q, k, v, causal=True, dropout_p=0.2,
-                     seed=123, offset=0, workspace=workspace)
+out, state = forward(
+    q, k, v, causal=True, dropout_p=0.2, seed=123, offset=0, workspace=workspace
+)
 dq, dk, dv = backward(q, k, v, dout, state)
 ```
 

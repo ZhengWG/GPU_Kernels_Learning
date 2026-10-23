@@ -19,7 +19,7 @@ python3 -m kernels.basics.vector_add.benchmark --output results/local/vector_add
 
 纯 C++ 路径和 CMake 构建命令见[首个实验](../../kernels/basics/vector_add/README.md)。CPU 理论检查仍使用 `python3 tools/check_all.py`，不自动触发 GPU 实验。
 
-全部实验使用 `python3 tools/check_gpu.py --suite all`，2026-10-23 最终回归为 311 个测试；全量运行还需 Triton，已测版本为 3.8.0。可按 `--suite` 单独选择基础 CUDA 实验。各实验说明分别提供 benchmark 和 Sanitizer 命令。GPU Python 实验使用 Python 3.10+ 语法，实测环境为 3.12.3；CPU 理论检查保持 Python 3.8+。
+全部实验使用 `python3 tools/check_gpu.py --suite all`，2026-10-23 最终回归为 393 个测试；全量运行需要 H20/SM90a、Triton（实测 3.8.0）及约 5 GiB 空闲显存，以运行大物理 stride 回归。独立 Hopper 实验使用 `compute_90a → sm_90a`，其他 CUDA 实验默认 sm_90；不必安装 CUTLASS 或上游包。可按 `--suite` 单独选择实验。各实验说明分别提供 benchmark 和 Sanitizer 命令。GPU Python 实验使用 Python 3.10+ 语法，实测环境为 3.12.3；CPU 理论检查保持 Python 3.8+。
 
 DeepGEMM 与 FlashAttention-3 使用[单独的固定版本构建目录](../../environments/upstream-h20/README.md)，不替换基础环境的预装包。代表性 H20 复现包含 FP8/BF16 GEMM 和 FP16/BF16 Hopper Attention；完整上游测试矩阵与空白系统安装未验证。
 

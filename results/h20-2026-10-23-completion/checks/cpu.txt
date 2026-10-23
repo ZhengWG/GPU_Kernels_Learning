@@ -1,0 +1,51 @@
+
+check_launch_and_schedule.py
+Launch: 84 cases; scheduling: 12 task sets; split-K: 12 comparisons passed.
+CPU index/math only; no GPU scheduling or timings.
+
+check_theory.py
+GEMM: 9 shape/tile combinations match, including partial tiles.
+Hand example: output = 3.857142857143 = 27/7.
+Attention: 64 cases match, including empty and partial masked blocks.
+CPU mathematics only; no CUDA synchronization or performance validated.
+
+check_patterns.py
+Layout, rectangular transpose and 16 blocked-scan cases passed.
+9 RoPE cases and 4 integer-scaling examples passed.
+CPU mathematics only; integer quantization is not an FP8 simulator.
+
+check_attention_backward.py
+Attention backward: 37 input derivatives match finite differences.
+CPU, finite inputs, single head, no mask/dropout; not CUDA validation.
+
+check_resource_budget.py
+A: input buffers=16 KiB, block upper bound=6, input-only operations/byte=32
+B: input buffers=32 KiB, block upper bound=3, input-only operations/byte=64
+C: input buffers=96 KiB, block upper bound=1, input-only operations/byte=64
+Worksheet and tail checks passed; hypothetical budgets, not H20 measurements.
+
+check_classic_operators.py
+Transpose: 56 shape/stride/tile/padding cases; bank mapping passed.
+Normalization: 88 comparisons with Decimal passed.
+Cancellation example: subtracting large squares gives 2; centered variance=1.25.
+Fusion: 24 residual RMS comparisons, bias/ReLU and rounding checks passed.
+CPU math/index checks only; no CUDA synchronization, FP8 simulation or GPU timing.
+
+check_advanced_attention.py
+Split attention: 270 order/shape/mask checks and hand example passed.
+Paging: 13 layouts; packed empty sequence and batch isolation passed.
+Masked GQA/dropout: 116 derivatives match finite differences.
+CPU finite-input model; no CUDA, dropout RNG or cache-update concurrency validated.
+
+check_pipeline_protocol.py
+Pipeline: 36 interleavings passed; 8 unsafe transitions rejected.
+TMEM worksheet: 7 sizes passed and oversized demand rejected.
+Abstract ownership only; no hardware phase, visibility or instruction validation.
+
+check_source_links.py
+Sources: 43 pinned links match manifest; 0 local file hashes checked.
+
+check_docs.py
+Checked 82 documents and 28 static diagrams.
+
+All 10 checks passed. No GPU execution or performance validated.
