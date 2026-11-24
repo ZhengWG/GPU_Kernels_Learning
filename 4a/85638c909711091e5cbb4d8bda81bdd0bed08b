@@ -1,0 +1,32 @@
+docs/hardware/figures/memory-02.svg
+  s_bf499ac8c63600::t_4de0faf51d40d8 73
+  s_bf499ac8c63600::t_14842d834c16e8 11
+  s_bf499ac8c63600::t_9d40afe9eaead7 68
+  s_bf499ac8c63600::t_a0ab2b742abd02 72
+  s_bf499ac8c63600::t_f2ea7cc5ae7a9d 23-24
+  s_bf499ac8c63600::t_87ef3afeefb805 2-3
+  s_bf499ac8c63600::t_8d97aeb1ab5545 1
+  s_bf499ac8c63600::t_53b751c19917ee 74-76
+  s_bf499ac8c63600::t_8092ecd3061dab 13
+  s_bf499ac8c63600::t_e92e995148f593 4-10,12,14-15,17-22,25-67,69-71,77
+  s_bf499ac8c63600::t_12fb74d145601f 16
+docs/hardware/figures/memory-03.svg
+  s_bf499ac8c63600::t_3fdf194c1de0ba 40
+  s_bf499ac8c63600::t_45fd64132c93b8 1-39,41-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "4a85638c909711091e5cbb4d8bda81bdd0bed08b",
+  "prompts": {},
+  "sessions": {
+    "s_bf499ac8c63600": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "cb1794b6-82da-425d-bc40-b827a293e06c",
+        "model": "grok-4.7"
+      },
+      "human_author": "ZhengWG <zwg0606@gmail.com>"
+    }
+  }
+}
