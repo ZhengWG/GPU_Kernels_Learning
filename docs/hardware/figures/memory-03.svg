@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 468" width="760" height="468" role="img" aria-labelledby="title desc">
+  <title id="title">SM、block 和线程怎样占用存储</title>
+  <desc id="desc">显存和 L2 整颗 GPU 一份。L1 每个 SM 一份。共享内存每个 block 一份。寄存器每个线程一份，再加总到 SM。</desc>
+  <style>
+    text { font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #172b4d; }
+    .title { font-size: 16px; font-weight: 700; }
+    .small { font-size: 12px; fill: #53657d; }
+    .h { font-size: 14px; font-weight: 700; }
+    .body { font-size: 12px; }
+  </style>
+  <rect width="760" height="468" fill="#ffffff"/>
+
+  <text class="title" x="16" y="24">同一份容量，扣在哪一层</text>
+  <text class="small" x="16" y="44">原理示意。例子沿用上面的算法：每块 256 个线程，每线程 64 个寄存器。</text>
+
+  <rect x="16" y="58" width="728" height="394" rx="8" fill="#f7f8fa" stroke="#5377a8"/>
+  <text class="h" x="32" y="82">整颗 GPU：显存一份，L2 一份</text>
+  <text class="body" x="32" y="102">SM、block、线程都去用这两份，不按自己再复制一份容量。</text>
+
+  <rect x="32" y="116" width="696" height="320" rx="8" fill="#eef5ff" stroke="#5377a8"/>
+  <text class="h" x="48" y="140">一个 SM</text>
+  <text class="body" x="130" y="140">L1 一份，硬件用，不按 block 或线程切开</text>
+  <text class="small" x="48" y="160">寄存器文件 256 KiB，按线程扣。共享内存上限 228 KiB，按 block 扣。</text>
+
+  <rect x="48" y="176" width="320" height="240" rx="6" fill="#e7f6ef" stroke="#2d6a4f"/>
+  <text class="h" x="64" y="200">block 0</text>
+  <text class="body" x="64" y="222">共享内存：本块一份</text>
+  <text class="body" x="64" y="242">默认 48 KiB，256 个线程一起用</text>
+  <text class="small" x="64" y="264">不是每个线程再占 48 KiB</text>
+  <text class="body" x="64" y="292">寄存器：每个线程一份</text>
+  <rect x="64" y="306" width="64" height="36" rx="4" fill="#fff6e4" stroke="#8a5a00" stroke-dasharray="4 3"/>
+  <rect x="138" y="306" width="64" height="36" rx="4" fill="#fff6e4" stroke="#8a5a00" stroke-dasharray="4 3"/>
+  <rect x="212" y="306" width="64" height="36" rx="4" fill="#fff6e4" stroke="#8a5a00" stroke-dasharray="4 3"/>
+  <rect x="286" y="306" width="64" height="36" rx="4" fill="#fff6e4" stroke="#8a5a00" stroke-dasharray="4 3"/>
+  <text class="small" x="76" y="328">256 B</text>
+  <text class="small" x="150" y="328">256 B</text>
+  <text class="small" x="224" y="328">256 B</text>
+  <text class="small" x="306" y="328">…</text>
+  <text class="small" x="64" y="364">256 线程 × 256 字节 = 64 KiB，从 SM 的寄存器文件里扣</text>
+  <text class="body" x="64" y="392">这一块同时占着：共享 48 KiB，寄存器 64 KiB</text>
+
+  <rect x="384" y="176" width="320" height="240" rx="6" fill="#e7f6ef" stroke="#2d6a4f"/>
+  <text class="h" x="400" y="200">block 1</text>
+  <text class="body" x="400" y="222">共享内存：另一份</text>
+  <text class="body" x="400" y="242">再扣 48 KiB，本块线程共用</text>
+  <text class="small" x="400" y="264">看不到 block 0 的那一份</text>
+  <text class="body" x="400" y="292">寄存器：又是每个线程一份</text>
+  <rect x="400" y="306" width="64" height="36" rx="4" fill="#fff6e4" stroke="#8a5a00" stroke-dasharray="4 3"/>
+  <rect x="474" y="306" width="64" height="36" rx="4" fill="#fff6e4" stroke="#8a5a00" stroke-dasharray="4 3"/>
+  <rect x="548" y="306" width="64" height="36" rx="4" fill="#fff6e4" stroke="#8a5a00" stroke-dasharray="4 3"/>
+  <rect x="622" y="306" width="64" height="36" rx="4" fill="#fff6e4" stroke="#8a5a00" stroke-dasharray="4 3"/>
+  <text class="small" x="412" y="328">256 B</text>
+  <text class="small" x="486" y="328">256 B</text>
+  <text class="small" x="560" y="328">256 B</text>
+  <text class="small" x="642" y="328">…</text>
+  <text class="small" x="400" y="364">再扣 64 KiB 寄存器</text>
+  <text class="body" x="400" y="392">两块都留在这个 SM 时，两份额度相加</text>
+</svg>

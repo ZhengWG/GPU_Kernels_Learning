@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 620" width="760" height="620" role="img" aria-labelledby="title desc">
+  <title id="title">SM 能碰到的存储，以及一次查询里的容量</title>
+  <desc id="desc">寄存器、共享内存和 L1 在 SM 内部。L2 和显存在 SM 外面。容量来自一次 CUDA 查询，柱高按字节数的对数。图中没有显存带宽的 GB/s。</desc>
+  <style>
+    text { font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #172b4d; }
+    .title { font-size: 16px; font-weight: 700; }
+    .small { font-size: 12px; fill: #53657d; }
+    .card-title { font-size: 14px; font-weight: 700; }
+    .body { font-size: 12px; }
+    .bar-label { font-size: 12px; }
+    .onbar { font-size: 12px; fill: #ffffff; }
+  </style>
+  <rect width="760" height="620" fill="#ffffff"/>
+
+  <text class="title" x="16" y="24">SM 能直接碰到的，和程序能安排的，不是同一件事</text>
+  <text class="small" x="16" y="44">容量来自一次 CUDA 查询，用来看数量级。实线是程序安排，虚线是编译器安排，点线是硬件安排。</text>
+
+  <rect x="16" y="58" width="728" height="214" rx="8" fill="#eef5ff" stroke="#5377a8"/>
+  <text class="card-title" x="32" y="80">SM 内部：线程取这些数不必离开这个 SM</text>
+
+  <rect x="32" y="94" width="220" height="162" rx="6" fill="#fff6e4" stroke="#8a5a00" stroke-dasharray="5 3"/>
+  <text class="card-title" x="46" y="116">寄存器</text>
+  <text class="body" x="46" y="138">编译器决定是否放入</text>
+  <text class="body" x="46" y="158">也可能落到 local memory</text>
+  <text class="body" x="46" y="178">旁边线程不能当数组读</text>
+  <text class="body" x="46" y="206">寄存器文件 256 KiB / SM</text>
+  <text class="small" x="46" y="226">65,536 个 32 位寄存器</text>
+
+  <rect x="268" y="94" width="220" height="162" rx="6" fill="#e7f6ef" stroke="#2d6a4f"/>
+  <text class="card-title" x="282" y="116">共享内存</text>
+  <text class="body" x="282" y="138">程序用 __shared__ 安排</text>
+  <text class="body" x="282" y="158">本 block 直接读写</text>
+  <text class="body" x="282" y="178">别的 block 看不到</text>
+  <text class="body" x="282" y="206">上限 228 KiB / SM</text>
+  <text class="small" x="282" y="226">默认每块只有 48 KiB</text>
+
+  <rect x="504" y="94" width="220" height="162" rx="6" fill="#f4f6f8" stroke="#53657d" stroke-dasharray="2 2"/>
+  <text class="card-title" x="518" y="116">L1</text>
+  <text class="body" x="518" y="138">硬件安排</text>
+  <text class="body" x="518" y="158">SM 旁边的缓存</text>
+  <text class="body" x="518" y="178">不能指定留下哪一格</text>
+  <text class="body" x="518" y="206">容量未单独查询</text>
+  <text class="small" x="518" y="226">和共享内存分同一份片上存储</text>
+
+  <text class="card-title" x="16" y="298">SM 外面：要靠加载指令才碰到</text>
+
+  <rect x="16" y="310" width="356" height="92" rx="6" fill="#f4f6f8" stroke="#53657d" stroke-dasharray="2 2"/>
+  <text class="card-title" x="30" y="332">L2</text>
+  <text class="body" x="30" y="354">硬件安排，全 GPU 共用</text>
+  <text class="body" x="30" y="374">60 MiB。程序不能点名把某一格留在这里</text>
+
+  <rect x="388" y="310" width="356" height="92" rx="6" fill="#e7f6ef" stroke="#2d6a4f"/>
+  <text class="card-title" x="402" y="332">显存</text>
+  <text class="body" x="402" y="354">程序用设备指针安排，全 GPU 共用</text>
+  <text class="body" x="402" y="374">102,096,961,536 字节（约 95 GiB）</text>
+
+  <text class="card-title" x="16" y="430">查询容量，对数坐标。否则显存会把前两根柱压没</text>
+  <text class="bar-label" x="16" y="456">寄存器文件 / SM</text>
+  <rect x="168" y="444" width="35" height="16" fill="#8a5a00"/>
+  <text class="small" x="210" y="456">262,144 字节</text>
+
+  <text class="bar-label" x="16" y="480">共享内存上限 / SM</text>
+  <rect x="168" y="468" width="31" height="16" fill="#2d6a4f"/>
+  <text class="small" x="206" y="480">233,472 字节</text>
+
+  <text class="bar-label" x="16" y="504">L2 / GPU</text>
+  <rect x="168" y="492" width="235" height="16" fill="#53657d"/>
+  <text class="onbar" x="176" y="504">62,914,560 字节</text>
+
+  <text class="bar-label" x="16" y="528">显存 / GPU</text>
+  <rect x="168" y="516" width="504" height="16" fill="#5377a8"/>
+  <text class="onbar" x="176" y="528">102,096,961,536 字节，约 95 GiB</text>
+
+  <text class="small" x="16" y="556">读写带宽没有出现在这次查询里，所以这里不画 GB/s。</text>
+  <text class="small" x="16" y="574">共享内存无 bank 冲突时，一个 warp 一拍可取 32 个 32 位字，共 128 字节/SM。</text>
+  <text class="small" x="16" y="592">那是结构上限，乘时钟才变成 GB/s。寄存器、L1、L2 和显存没有可与它对齐的本机带宽数字。</text>
+</svg>
