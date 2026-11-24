@@ -1,0 +1,56 @@
+docs/prerequisites/05-synchronization.md
+  s_bf499ac8c63600::t_5731ec5aa63813 87
+  s_bf499ac8c63600::t_02f29bd393bd8d 98
+  s_bf499ac8c63600::t_73ab5617e23048 9-18,28-50,62-85,91-96,102-123,125
+  s_bf499ac8c63600::t_ad2192c80a6325 86,97
+docs/hardware/memory.md
+  s_bf499ac8c63600::t_bf9fcd869b9b6e 29-30,32,39-40,44
+  s_bf499ac8c63600::t_72dc99c7dce06b 67
+  s_bf499ac8c63600::t_0cd13b5a7de41b 73
+  s_bf499ac8c63600::t_2bcca00aa0d56b 41
+  s_bf499ac8c63600::t_58650253851edf 75
+  s_bf499ac8c63600::t_045c30b627c0ec 90
+  s_bf499ac8c63600::t_84a3071e7946d8 13
+  s_bf499ac8c63600::t_4918a364f3da7c 42
+  s_bf499ac8c63600::t_4bb0376db06980 35-38
+  s_bf499ac8c63600::t_0c7c5c6176993d 33-34
+  s_bf499ac8c63600::t_add429a8ed3a5b 43
+  s_bf499ac8c63600::t_1b473856cafcb2 22
+  s_bf499ac8c63600::t_e58d00c1a1a072 47
+  s_bf499ac8c63600::t_0d410e046ce0d0 31
+docs/prerequisites/figures/05-synchronization-01.svg
+  s_bf499ac8c63600::t_5a508aa51ecc2b 1
+docs/hardware/figures/memory-01.svg
+  s_bf499ac8c63600::t_10f945412696cd 1
+docs/hardware/figures/memory-02.svg
+  s_bf499ac8c63600::t_4de0faf51d40d8 73
+  s_bf499ac8c63600::t_14842d834c16e8 11
+  s_bf499ac8c63600::t_9d40afe9eaead7 68
+  s_bf499ac8c63600::t_a0ab2b742abd02 72
+  s_bf499ac8c63600::t_f2ea7cc5ae7a9d 23-24
+  s_bf499ac8c63600::t_87ef3afeefb805 2-3
+  s_bf499ac8c63600::t_8d97aeb1ab5545 1
+  s_bf499ac8c63600::t_53b751c19917ee 74-76
+  s_bf499ac8c63600::t_8092ecd3061dab 13
+  s_bf499ac8c63600::t_e92e995148f593 4-10,12,14-15,17-22,25-67,69-71,77
+  s_bf499ac8c63600::t_12fb74d145601f 16
+docs/hardware/figures/memory-03.svg
+  s_bf499ac8c63600::t_3fdf194c1de0ba 40
+  s_bf499ac8c63600::t_45fd64132c93b8 1-39,41-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "b4c19ba409ed6ebdfbac9fef605f7206c2e84248",
+  "prompts": {},
+  "sessions": {
+    "s_bf499ac8c63600": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "cb1794b6-82da-425d-bc40-b827a293e06c",
+        "model": "grok-4.7"
+      },
+      "human_author": "ZhengWG <zwg0606@gmail.com>"
+    }
+  }
+}
