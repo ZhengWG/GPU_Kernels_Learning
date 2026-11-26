@@ -1,6 +1,27 @@
-flowchart TD
-    S["CUDA C++ 源文件"] --> N["nvcc 协调编译"]
-    N --> H["CPU 代码交给主机编译器"]
-    N --> D["GPU 代码编译为设备代码"]
-    H --> O["可执行程序或扩展库"]
-    D --> O
+---
+title: 原理示意 · cubin 何时生成
+config:
+  themeCSS: |
+    & { background-color: #f8fafc; border-radius: 12px; }
+    .flowchartTitleText { font-weight: 600; }
+    .node rect { rx: 8px; ry: 8px; }
+  flowchart:
+    diagramPadding: 20
+    nodeSpacing: 34
+    rankSpacing: 40
+---
+flowchart TB
+    accTitle: CUDA 设备代码的提前编译与即时编译
+    Ptx["PTX 中间指令"]:::source
+    Cubin["构建时生成 cubin<br/>随程序一起分发"]:::native
+    Keep["随程序保留 PTX<br/>运行时编译成 cubin"]:::ptx
+    Gpu["驱动加载兼容的 cubin<br/>GPU 执行其中的机器码"]:::source
+
+    Ptx --> Cubin --> Gpu
+    Ptx --> Keep --> Gpu
+
+    classDef source fill:#172e4c,stroke:#172e4c,color:#ffffff,stroke-width:1px;
+    classDef native fill:#e7f5f1,stroke:#3b8879,color:#164e44,stroke-width:1px;
+    classDef ptx fill:#fdf1df,stroke:#a86e3f,color:#6e4326,stroke-width:1px;
+    linkStyle 0,1 stroke:#3b8879,stroke-width:1.8px;
+    linkStyle 2,3 stroke:#a86e3f,stroke-width:1.8px;

@@ -1,7 +1,29 @@
-flowchart TD
-    P["Python 测试脚本"] --> T["PyTorch 张量与算子调用"]
-    T --> L["成熟库或已编译的实现"]
-    T --> E["自定义 C++ / CUDA 扩展"]
-    L --> R["CUDA 运行接口与驱动"]
-    E --> R
-    R --> G["GPU 执行 kernel"]
+---
+title: 原理示意 · 一份源码，两条编译路径
+config:
+  themeCSS: |
+    & { background-color: #f8fafc; border-radius: 12px; }
+    .flowchartTitleText { font-weight: 600; }
+    .node rect { rx: 8px; ry: 8px; }
+  flowchart:
+    diagramPadding: 20
+    nodeSpacing: 34
+    rankSpacing: 33
+---
+flowchart TB
+    accTitle: CUDA 主机与设备编译路径
+    Source["CUDA C++ 源码（.cu）"]:::source
+    Host["主机函数<br/>在 CPU 上启动 kernel"]:::host
+    Device["设备函数<br/>在 GPU 上执行计算"]:::gpu
+    HostCode["主机编译<br/>生成 CPU 代码"]:::host
+    DeviceCode["设备编译<br/>生成 GPU 代码"]:::gpu
+    Program["最终程序可携带两类代码"]:::source
+
+    Source --> Host --> HostCode --> Program
+    Source --> Device --> DeviceCode --> Program
+
+    classDef source fill:#172e4c,stroke:#172e4c,color:#ffffff,stroke-width:1px;
+    classDef host fill:#eaf0ff,stroke:#5274b9,color:#183772,stroke-width:1px;
+    classDef gpu fill:#e7f5f1,stroke:#3b8879,color:#164e44,stroke-width:1px;
+    linkStyle 0,1,2 stroke:#5274b9,stroke-width:1.8px;
+    linkStyle 3,4,5 stroke:#3b8879,stroke-width:1.8px;

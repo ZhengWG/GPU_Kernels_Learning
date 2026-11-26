@@ -1,45 +1,47 @@
-# 软件栈
+# CUDA 编译原理
 
-**编译工具负责把代码变成可执行形式，运行库和驱动负责把工作交给 GPU。** 本页解释各层作用；实际 H20 的 Toolkit、驱动、PyTorch 和编译器版本已记录在[环境说明](../setup/README.md)，上游案例另用独立构建目录。
+**一份 CUDA C++ 源文件可以同时包含 CPU 上的控制逻辑和 GPU 上的计算。** 两部分各自编译成对应处理器的代码。最终程序可以同时携带它们，所以一次函数调用能从 CPU 发起，再由 GPU 完成计算。
 
-## 一次调用经过哪里
+## 一份源码，两条编译路径
 
-![原理图：README，第 1 幅](figures/readme-01.svg)
+以向量相加为例，CPU 上的 `gkl_add` 决定启动多少个线程块，再启动 GPU 上的 `add_direct`。后者是一个 kernel，也就是交给许多 GPU 线程并行执行的函数。两者在同一个 `.cu` 文件里，职责在写源码时就已经分清。[向量相加源码](../../kernels/basics/vector_add/vector_add.cu)
+
+![同一份 CUDA 源码经过主机编译和设备编译。主机代码负责启动 kernel，设备代码负责执行计算。最终程序可以一并携带两类代码。](figures/readme-01.svg)
 
 [图源](figures/readme-01.mmd)
 
-原理示意：调用 PyTorch 算子不等于现场编译一份 `.cu`；具体后端取决于算子和执行方式。
+**`nvcc` 负责协调这两条编译路径。** 主机部分由 C++ 编译器生成 CPU 代码，kernel 启动语法会被转换成主机端调用。设备部分由 CUDA 编译工具处理，生成的设备代码随主机程序一起打包。运行时，主机端调用经 CUDA 运行时和驱动启动 GPU 上的 kernel。[NVIDIA CUDA C++ 入门](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/intro-to-cuda-cpp.html) · [NVIDIA NVCC 编译流程](https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html#the-cuda-compilation-trajectory)
 
-| 组件 | 作用 | 常见误解 |
-| --- | --- | --- |
-| NVIDIA 驱动 | 管理设备，加载并执行 GPU 代码 | 安装驱动不等于安装开发工具 |
-| CUDA Toolkit | 提供编译器、头文件及开发库 | 不等于 PyTorch 的版本 |
-| `nvcc` | 协调 CPU 与 GPU 代码编译 | 不是只处理 GPU 部分 |
-| PyTorch | 管理张量并选择计算实现 | 能运行 PyTorch 不等于能编译自定义扩展 |
-| CMake / Ninja | 组织并执行构建步骤 | 不负责决定 kernel 怎么优化 |
+## 从 PTX 到 cubin
 
-CUDA Runtime API 是常用的较高层接口，底层还有 Driver API。课程先用前者，读上游代码时再按需了解后者。[NVIDIA CUDA C++ 入门](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/intro-to-cuda-cpp.html)
+**PTX 是面向虚拟 GPU 架构的中间指令。** 虚拟架构规定了设备代码可以用哪些指令和硬件能力。以向量相加为例，编译器可以先用 PTX 表达读取、加法和写回，再针对不同的兼容 GPU 架构，分别生成对应的机器指令。这样，同一份 PTX 可以作为多个设备目标的共同起点。[NVIDIA PTX 指令集](https://docs.nvidia.com/cuda/parallel-thread-execution/index.html#goals-of-ptx)
 
-## 编译时发生什么
+**cubin 是包含 GPU 机器码的设备二进制。** 编译器以 GPU 架构为目标，同一份 cubin 可以在兼容的 GPU 上使用。[NVIDIA Hopper 兼容性指南](https://docs.nvidia.com/cuda/hopper-compatibility-guide/)
 
-![原理图：README，第 2 幅](figures/readme-02.svg)
+拿课程使用的 H20 举例，`compute_90` 指定生成 PTX 时可以使用哪些特性，`sm_90` 指定生成 cubin 时采用哪套 GPU 机器指令。[NVIDIA NVCC 指南](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/nvcc.html)
+
+## cubin 可以在什么时候生成
+
+PTX 到 cubin 的编译可以在构建时完成，也可以留到运行时。程序可以同时携带 cubin 和 PTX。[NVIDIA Hopper 兼容性指南](https://docs.nvidia.com/cuda/hopper-compatibility-guide/)
+
+![构建时可以生成 cubin，也可以保留 PTX 让驱动在运行时生成 cubin。两条路径都加载兼容的 cubin，再由 GPU 执行其中的机器码。](figures/readme-02.svg)
 
 [图源](figures/readme-02.mmd)
 
-原理示意。PTX 是 GPU 的中间指令形式；最终执行的是面向具体设备的机器代码。构建产物可以包含设备机器代码及 PTX，驱动在适用情况下进一步编译 PTX。目标架构设置会影响代码是否能运行、能使用哪些特性，不能只改一个架构名字就假定移植完成。[NVIDIA NVCC 指南](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/nvcc.html)
+- **提前编译。** 对 kernel 的设备代码，兼容的 cubin 已经足够。驱动直接加载它，GPU 执行其中的机器码。
+- **即时编译（JIT）。** 找不到兼容的 cubin 时，如果程序保留了兼容的 PTX，且驱动能识别该 PTX 版本，驱动可以为目标 GPU 架构生成 cubin，再加载它。这让程序有机会支持后续架构，也可能增加首次加载设备代码的开销。
 
-环境排查分别记录驱动版本、`nvcc --version`、PyTorch 版本及其 CUDA 构建版本。版本是否兼容应查对应兼容规则，不要求数字全部相等。[NVIDIA 兼容性文档](https://docs.nvidia.com/deploy/cuda-compatibility/latest/index.html)
+兼容范围取决于编译目标。比如，Hopper 的 WGMMA 矩阵乘加指令需要架构专用目标 `sm_90a`，对应的 `compute_90a` PTX 也受该架构约束。[NVIDIA Hopper 兼容性指南](https://docs.nvidia.com/cuda/hopper-compatibility-guide/) · [Hopper GEMM 实验](../../kernels/gemm/hopper/README.md)
 
-## 进阶技术何时引入
+## 自测
 
-| 技术 | 本课程用途 |
-| --- | --- |
-| CUDA C++ | 亲自安排线程、数据位置与同步 |
-| cuBLAS / cuBLASLt | GEMM 性能与正确性的重要对照 |
-| CUTLASS / CuTe | 学习可组合的矩阵计算实现和数据布局描述 |
-| CuTe DSL | 阅读用 Python 语法表达的现代 GPU 实现 |
-| Triton | 选定算子的另一种实现方式，用于对照 |
+旧程序在新 GPU 上找不到兼容的 cubin，在哪种情况下仍能运行？
 
-CUTLASS 上游同时提供 C++ 与 Python DSL 相关内容，阅读前要选择具体版本与入口。[NVIDIA CUTLASS](https://github.com/NVIDIA/cutlass)
+<details>
+<summary>查看答案</summary>
 
-自测：为什么系统可以运行预编译的 PyTorch 算子，却提示找不到 `nvcc`？运行已有代码与本机编译源码所需组件不同。
+程序还携带可用于目标 GPU 的 PTX，而且当前驱动能够读取这份 PTX 并为该 GPU 生成兼容的 cubin。
+
+</details>
+
+想亲手编译第一份 `.cu`，可以接着做[向量相加实验](../../kernels/basics/vector_add/README.md)。工具链配置见[环境说明](../setup/README.md)。
