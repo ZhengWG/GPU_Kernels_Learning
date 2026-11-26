@@ -1,0 +1,127 @@
+docs/hardware/h20.md
+  s_62b0455f749459::t_1094344566d6db 3
+kernels/attention/advanced/README.md
+  s_62b0455f749459::t_1094344566d6db 3
+docs/hardware/figures/blackwell-matmul-01.svg
+  s_62b0455f749459::t_341cd7a8338aba 1
+docs/theory-completion.md
+  s_62b0455f749459::t_1094344566d6db 36
+README.md
+  s_62b0455f749459::t_1094344566d6db 7,75,77,183
+tools/check_source_links.py
+  s_62b0455f749459::t_2fcec40860796d 1,30-31
+  s_62b0455f749459::t_d372d05de47417 6
+lessons/03-gemm/figures/05-schedule-01.svg
+  s_62b0455f749459::t_341cd7a8338aba 1
+lessons/03-gemm/figures/02-tensor-core-and-pipeline-01.svg
+  s_62b0455f749459::t_341cd7a8338aba 1
+kernels/operators/classic/README.md
+  s_62b0455f749459::t_1094344566d6db 47,63
+docs/methodology/h20-worked-profile.md
+  s_62b0455f749459::t_1094344566d6db 3,13,19,31,35,39,43,48-53
+kernels/gemm/hopper/README.md
+  s_62b0455f749459::t_1094344566d6db 3
+lessons/04-attention/figures/07-gqa-backward-01.mmd
+  s_62b0455f749459::t_0637e04e21fe08 1-6,8-11
+docs/prerequisites/figures/readme-01.svg
+  s_62b0455f749459::t_341cd7a8338aba 1
+kernels/operators/triton_softmax/README.md
+  s_62b0455f749459::t_1094344566d6db 25,37
+lessons/02-hardware-and-profiling/figures/transpose-01.svg
+  s_62b0455f749459::t_341cd7a8338aba 1
+kernels/attention/forward/README.md
+  s_62b0455f749459::t_1094344566d6db 47,62
+kernels/basics/vector_add/README.md
+  s_62b0455f749459::t_1094344566d6db 41
+lessons/03-gemm/figures/04-low-precision-01.svg
+  s_62b0455f749459::t_341cd7a8338aba 1
+docs/hardware/memory.md
+  s_62b0455f749459::t_1094344566d6db 13
+lessons/03-gemm/figures/01-tiling-01.svg
+  s_62b0455f749459::t_341cd7a8338aba 1
+docs/methodology/figures/performance-basics-01.mmd
+  s_62b0455f749459::t_0637e04e21fe08 1-6,10-12
+lessons/02-hardware-and-profiling/figures/fusion-01.svg
+  s_62b0455f749459::t_341cd7a8338aba 1
+figures/readme-01.mmd
+  s_62b0455f749459::t_0637e04e21fe08 1-6,11-14
+kernels/attention/fused_training/README.md
+  s_62b0455f749459::t_1094344566d6db 3
+docs/hardware/figures/execution-01.mmd
+  s_62b0455f749459::t_0637e04e21fe08 1-6,13
+lessons/02-hardware-and-profiling/figures/normalization-01.svg
+  s_62b0455f749459::t_341cd7a8338aba 1
+case_studies/h20-reproduction.md
+  s_62b0455f749459::t_1094344566d6db 3,32,53
+kernels/gemm/scheduling/README.md
+  s_62b0455f749459::t_1094344566d6db 33
+lessons/03-gemm/figures/03-thread-layout-01.svg
+  s_62b0455f749459::t_341cd7a8338aba 1
+docs/roadmap.md
+  s_62b0455f749459::t_1094344566d6db 38
+docs/setup/README.md
+  s_62b0455f749459::t_1094344566d6db 5,28
+lessons/04-attention/figures/02-tiled-attention-01.mmd
+  s_62b0455f749459::t_0637e04e21fe08 4,7
+docs/hardware/figures/memory-02.svg
+  s_62b0455f749459::t_a6529435b24c37 1,3,5-12,14,16-18,20-21,23-29,31-37,39-45,47,50-53,56-58,62-65,67-69,71-73,75-77,79-82
+  s_62b0455f749459::t_52ae8de0b824dd 49,55,59-60
+lessons/03-gemm/figures/02-tensor-core-and-pipeline-02.svg
+  s_62b0455f749459::t_341cd7a8338aba 1
+lessons/04-attention/figures/05-pages-01.svg
+  s_62b0455f749459::t_341cd7a8338aba 1
+lessons/02-hardware-and-profiling/figures/rope-01.svg
+  s_62b0455f749459::t_341cd7a8338aba 1
+environments/upstream-h20/README.md
+  s_62b0455f749459::t_1094344566d6db 5
+kernels/gemm/stages/README.md
+  s_62b0455f749459::t_1094344566d6db 39,55,65
+docs/hardware/figures/hopper-pipeline-01.svg
+  s_62b0455f749459::t_341cd7a8338aba 1
+kernels/operators/dropout_philox/README.md
+  s_62b0455f749459::t_1094344566d6db 3
+docs/prerequisites/figures/03-math-for-kernels-01.svg
+  s_62b0455f749459::t_341cd7a8338aba 1
+docs/hardware/figures/resource-budget-01.svg
+  s_62b0455f749459::t_341cd7a8338aba 1
+docs/methodology/figures/h20-overview.svg
+  s_62b0455f749459::t_1094344566d6db 1-1760
+environments/README.md
+  s_62b0455f749459::t_1094344566d6db 3
+docs/hardware/figures/memory-03.svg
+  s_62b0455f749459::t_9e2bce86a27738 15-22,47,57
+  s_62b0455f749459::t_a6529435b24c37 1,5-11,13-14,23-25,27-29,31-33,35-39,41-46,48-49,52-56,58-59
+  s_62b0455f749459::t_52ae8de0b824dd 51
+lessons/02-hardware-and-profiling/figures/operator-patterns-01.svg
+  s_62b0455f749459::t_341cd7a8338aba 1
+lessons/01-cuda-basics/figures/vector-add-01.svg
+  s_62b0455f749459::t_341cd7a8338aba 1
+lessons/04-attention/figures/06-merge-01.svg
+  s_62b0455f749459::t_341cd7a8338aba 1
+docs/hardware/figures/execution-01.svg
+  s_62b0455f749459::t_662c907fef6a7a 1-2
+docs/methodology/figures/performance-basics-01.svg
+  s_62b0455f749459::t_6e665b67f99b32 1-2
+figures/readme-01.svg
+  s_62b0455f749459::t_ecffd47b226bf2 1-2
+lessons/04-attention/figures/02-tiled-attention-01.svg
+  s_62b0455f749459::t_809b05e2a752ff 1-2
+lessons/04-attention/figures/07-gqa-backward-01.svg
+  s_62b0455f749459::t_336abf486ef882 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "45766c977b6cd64e0d1b3b0bbed8bd424035e2e9",
+  "prompts": {},
+  "sessions": {
+    "s_62b0455f749459": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a217a9-00f7-7470-8d98-bcdd273cd5b3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "ZhengWG <zwg0606@gmail.com>"
+    }
+  }
+}
