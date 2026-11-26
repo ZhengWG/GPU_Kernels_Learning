@@ -1,9 +1,0 @@
-torch.float16 (64, 64, 4, 4) {'flash3_sm90': 9.329, 'torch_sdpa': 7.371}
-torch.float16 (129, 131, 4, 2) {'flash3_sm90': 12.143, 'torch_sdpa': 19.824}
-torch.float16 (1, 1024, 8, 2) {'flash3_sm90': 36.488, 'torch_sdpa': 8.879, 'flash3_split_16': 11.31}
-torch.float16 (256, 256, 4, 4) {'flash3_sm90': 12.225, 'torch_sdpa': 10.02}
-torch.bfloat16 (64, 64, 4, 4) {'flash3_sm90': 9.335, 'torch_sdpa': 7.513}
-torch.bfloat16 (129, 131, 4, 2) {'flash3_sm90': 12.194, 'torch_sdpa': 20.206}
-torch.bfloat16 (1, 1024, 8, 2) {'flash3_sm90': 36.422, 'torch_sdpa': 8.921, 'flash3_split_16': 11.324}
-torch.bfloat16 (256, 256, 4, 4) {'flash3_sm90': 12.202, 'torch_sdpa': 10.032}
-/workspace/GPU_Kernels_Learning/results/h20-2026-10-23/flash3.json

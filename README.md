@@ -4,7 +4,7 @@
 
 面向会基本 Python、没有写过 GPU 算子、对 C++ 不熟悉的同学。通过图解、完整代码和可复现实验，学习数据如何移动、线程如何分工，以及代码为什么变快。
 
-> 当前状态：理论课程 v1 与本轮 H20 实验已完成，见[完成清单](docs/theory-completion.md)。十组 GPU 实验共 **393 个测试通过**，包含低内存 Attention 反向、设备 Philox dropout、低精度/非连续布局及独立 TMA/WGMMA，见[收尾报告](results/h20-2026-10-23-completion/README.md)。[固定版本 DeepGEMM 与 FlashAttention-3](case_studies/h20-reproduction.md)已完成代表性 H20 路径复现。B 系列实机验证本轮跳过。
+> 当前状态：理论课程 v1 与本轮 H20 实验已完成，见[完成清单](docs/theory-completion.md)。十组 GPU 实验共 **393 个测试通过**，包含低内存 Attention 反向、设备 Philox dropout、低精度/非连续布局及独立 TMA/WGMMA，见[收尾报告](https://github.com/ZhengWG/GPU_Kernels_Learning/blob/f850257f6b100241d1d9c6bda51bfcc00ace21a6/results/h20-2026-10-23-completion/README.md)。[固定版本 DeepGEMM 与 FlashAttention-3](case_studies/h20-reproduction.md)已完成代表性 H20 路径复现。B 系列实机验证本轮跳过。
 
 ## 学完能做什么
 
@@ -72,9 +72,9 @@ python3 tools/check_gpu.py --suite all
 
 首批四组实验 220 个测试，第二批扩展到 311 个；本批补齐[低内存 Attention](kernels/attention/fused_training/README.md) 45 个、[Philox dropout](kernels/operators/dropout_philox/README.md) 24 个、[独立 Hopper GEMM](kernels/gemm/hopper/README.md) 12 个，并修复 [Triton Softmax](kernels/operators/triton_softmax/README.md) 大 stride 越界，最终 **393 个测试通过**。各实验附 Sanitizer、计时、参考精度与支持范围。
 
-![H20 实际测量：向量相加、转置、GEMM 与 Attention](results/h20-2026-10-22/figures/overview.svg)
+![H20 实际测量：向量相加、转置、GEMM 与 Attention](docs/methodology/figures/h20-overview.svg)
 
-图为固定输入、预热后 CUDA Graph 重放的设备时间，包含更慢的版本；原始样本、编译资源、Nsight 记录和全部命令见[2026-10-22 实测报告](results/h20-2026-10-22/README.md)。普通 Python 调用、主机传输与冷缓存性能需另行测量。
+图为固定输入、预热后 CUDA Graph 重放的设备时间，包含更慢的版本；原始样本、编译资源、Nsight 记录和全部命令见[2026-10-22 实测报告](https://github.com/ZhengWG/GPU_Kernels_Learning/blob/f850257f6b100241d1d9c6bda51bfcc00ace21a6/results/h20-2026-10-22/README.md)。普通 Python 调用、主机传输与冷缓存性能需另行测量。
 
 ## 如何学习一节课
 
@@ -180,8 +180,7 @@ GPU_Kernels_Learning/
 ├── common/                 # 逐步抽取公共辅助代码
 ├── tools/                  # 环境检测、批量验证、结果绘图
 ├── configs/                # GPU 参数、输入集合、误差配置
-├── environments/           # 分阶段环境与版本锁定
-└── results/                # 实测数据与环境记录
+└── environments/           # 分阶段环境与版本锁定
 ```
 
 `lessons/` 管学习顺序，`kernels/` 存实验本身，`case_studies/` 解释与上游源码的对应关系。图和交互演示放在对应实验附近。

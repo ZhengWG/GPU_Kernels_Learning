@@ -44,7 +44,7 @@ python3 tools/profile_sdpa.py --output results/local/sdpa-dispatch.json
 
 ## H20 实测
 
-以下 B=1、D=Dv=64，时间为 7 轮中位数，单位微秒；全部样本见 [attention.json](../../../results/h20-2026-10-22/attention.json)。
+以下 B=1、D=Dv=64，时间为 7 轮中位数，单位微秒；全部样本见 [attention.json](https://github.com/ZhengWG/GPU_Kernels_Learning/blob/f850257f6b100241d1d9c6bda51bfcc00ace21a6/results/h20-2026-10-22/attention.json)。
 
 | 精度与 Hq/Hkv/Lq/Lk | split | online | tiled | torch SDPA |
 | --- | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ python3 tools/profile_sdpa.py --output results/local/sdpa-dispatch.json
 
 逐键 online 节省显存中的分数矩阵，却引入大量归约和同步，速度最慢。tiled 在本次 Prefill 输入上优于 split，但 Decode 只有很少查询块，不能充分分散工作。FP16 的库对照明显更快，后续应研究矩阵硬件与 Decode 分段调度。
 
-不能把这里的 SDPA 对照直接称作 FlashAttention。对同一组输入，[实际 operator 分派记录](../../../results/h20-2026-10-22/sdpa-dispatch.json)显示：本环境 FP32 走 efficient attention，FP16 走 cuDNN attention。记录来自 PyTorch profiler 的 CPU operator 事件，用于确认分派，不用于替代 CUDA 计时。
+不能把这里的 SDPA 对照直接称作 FlashAttention。对同一组输入，[实际 operator 分派记录](https://github.com/ZhengWG/GPU_Kernels_Learning/blob/f850257f6b100241d1d9c6bda51bfcc00ace21a6/results/h20-2026-10-22/sdpa-dispatch.json)显示：本环境 FP32 走 efficient attention，FP16 走 cuDNN attention。记录来自 PyTorch profiler 的 CPU operator 事件，用于确认分派，不用于替代 CUDA 计时。
 
 ## 后续扩展边界
 

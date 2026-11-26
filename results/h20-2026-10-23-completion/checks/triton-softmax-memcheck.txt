@@ -1,4 +1,0 @@
-========= COMPUTE-SANITIZER
-...................................                                      [100%]
-35 passed in 6.27s
-========= ERROR SUMMARY: 0 errors

@@ -1,6 +1,6 @@
 # H20 上游复现：从源码阅读走到执行证据
 
-2026-10-23 在 H20 运行了固定版本 DeepGEMM 的 4 组 GEMM 输入与 FlashAttention-3 的 8 组 Attention 输入，均通过独立参考与 memcheck。构建、环境、二进制摘要和每轮计时见[原始报告](../results/h20-2026-10-23/README.md)，逐条命令见[独立环境](../environments/upstream-h20/README.md)。B 系列本轮跳过；没有运行整个上游测试矩阵。
+2026-10-23 在 H20 运行了固定版本 DeepGEMM 的 4 组 GEMM 输入与 FlashAttention-3 的 8 组 Attention 输入，均通过独立参考与 memcheck。构建、环境、二进制摘要和每轮计时见[原始报告](https://github.com/ZhengWG/GPU_Kernels_Learning/blob/f850257f6b100241d1d9c6bda51bfcc00ace21a6/results/h20-2026-10-23/README.md)，逐条命令见[独立环境](../environments/upstream-h20/README.md)。B 系列本轮跳过；没有运行整个上游测试矩阵。
 
 ## DeepGEMM：先区分精度和分派
 
@@ -29,7 +29,7 @@ BF16 原生路径没有在所有输入上超过 cuBLASLt。FP8 列与 BF16/FP32 
 
 ## H20 上确实生成了 TMA / WGMMA
 
-开启 `DG_JIT_DEBUG=1`，日志记录 sm_90a 编译命令、加载的 cache entry、寄存器与 spill。进程退出后，对完整 JIT cache 的 PTX 进行检查并记录 PTX/CUBIN SHA256，见 [deepgemm-instructions.json](../results/h20-2026-10-23/deepgemm-instructions.json)。
+开启 `DG_JIT_DEBUG=1`，日志记录 sm_90a 编译命令、加载的 cache entry、寄存器与 spill。进程退出后，对完整 JIT cache 的 PTX 进行检查并记录 PTX/CUBIN SHA256，见 [deepgemm-instructions.json](https://github.com/ZhengWG/GPU_Kernels_Learning/blob/f850257f6b100241d1d9c6bda51bfcc00ace21a6/results/h20-2026-10-23/deepgemm-instructions.json)。
 
 512³ FP8 对应 `sm90_fp8_gemm_1d2d.74d162753bc65dd687afea9bd9205b42`，含 12 个 TMA load、1 个 TMA store、16 个 `wgmma.mma_async` 及 42 个 mbarrier 静态指令位置。原生 BF16 的对应 entry 含 16/1/32/28 个位置。它们是编译后代码的静态计数，受展开和分支影响，不是一次调用的动态执行次数。
 
@@ -50,6 +50,6 @@ FP16 中位数，µs；B=1、D=64：
 | 8/2，1/1024，causal | 36.488 | 11.310 | 8.879 |
 | 4/4，256/256，causal | 12.225 | 未测 | 10.020 |
 
-BF16 全部样本见 [flash3.json](../results/h20-2026-10-23/flash3.json)。单查询 Decode 的 16 分片确实提高并行度，但仍慢于本环境 SDPA。这里只测固定输入、默认 pack-GQA 和指定分片，未进行上游全量调优，不外推为 FlashAttention 的统一排名。
+BF16 全部样本见 [flash3.json](https://github.com/ZhengWG/GPU_Kernels_Learning/blob/f850257f6b100241d1d9c6bda51bfcc00ace21a6/results/h20-2026-10-23/flash3.json)。单查询 Decode 的 16 分片确实提高并行度，但仍慢于本环境 SDPA。这里只测固定输入、默认 pack-GQA 和指定分片，未进行上游全量调优，不外推为 FlashAttention 的统一排名。
 
 SOLAR 与 KDA/KDA-Pilot 本轮仍作为性能建模与验证流程的源码阅读材料；没有把其 B200 设备结果改标为 H20。多 GPU、稀疏/MoE、所有布局/精度/模板组合不属于这次代表性路径验收。

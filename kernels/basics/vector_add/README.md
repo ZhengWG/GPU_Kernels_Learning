@@ -38,7 +38,7 @@ python3 -m kernels.basics.vector_add.benchmark --output results/local/vector_add
 
 ## H20 实测
 
-以下为 7 轮中位数，单位微秒。原始样本见 [vector_add.json](../../../results/h20-2026-10-22/vector_add.json)，环境见[设备记录](../../../results/h20-2026-10-22/environment.json)。
+以下为 7 轮中位数，单位微秒。原始样本见 [vector_add.json](https://github.com/ZhengWG/GPU_Kernels_Learning/blob/f850257f6b100241d1d9c6bda51bfcc00ace21a6/results/h20-2026-10-22/vector_add.json)，环境见[设备记录](https://github.com/ZhengWG/GPU_Kernels_Learning/blob/f850257f6b100241d1d9c6bda51bfcc00ace21a6/results/h20-2026-10-22/environment.json)。
 
 | 元素数 | direct | loop | torch.add |
 | --- | --- | --- | --- |

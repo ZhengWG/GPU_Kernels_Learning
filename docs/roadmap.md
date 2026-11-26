@@ -35,4 +35,4 @@ H20 为实际验证主线。本轮跳过 B 系列实机验证，保留相关理�
 
 ## 理论范围与下一阶段
 
-理论范围与 CPU 检查见[完成清单](theory-completion.md)。本轮 H20 实验已补齐 GEMM 调度、Attention 反向/分页/split-KV、Triton 精度与 stride 对照、固定上游 Hopper 路径、离线交互演示，以及低内存融合反向、设备 Philox 随机数、低精度/非连续布局和独立 TMA/WGMMA。最新原始记录见[收尾报告](../results/h20-2026-10-23-completion/README.md)，已验证范围按每个实验独立声明。
+理论范围与 CPU 检查见[完成清单](theory-completion.md)。本轮 H20 实验已补齐 GEMM 调度、Attention 反向/分页/split-KV、Triton 精度与 stride 对照、固定上游 Hopper 路径、离线交互演示，以及低内存融合反向、设备 Philox 随机数、低精度/非连续布局和独立 TMA/WGMMA。最新原始记录见[收尾报告](https://github.com/ZhengWG/GPU_Kernels_Learning/blob/f850257f6b100241d1d9c6bda51bfcc00ace21a6/results/h20-2026-10-23-completion/README.md)，已验证范围按每个实验独立声明。

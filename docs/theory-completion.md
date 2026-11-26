@@ -33,7 +33,7 @@ python3 tools/check_all.py
 
 ## 理论完成后的 GPU 状态
 
-2026-10-22 首批完成 220 个测试，2026-10-23 最终扩展到十组实验共 393 个测试，并完成固定上游的代表性路径复现。已提供设备参数、环境快照、编译资源、正确性/内存/竞争/同步检查和计时。入口见[快速开始](setup/README.md)，最新证据见[收尾报告](../results/h20-2026-10-23-completion/README.md)。
+2026-10-22 首批完成 220 个测试，2026-10-23 最终扩展到十组实验共 393 个测试，并完成固定上游的代表性路径复现。已提供设备参数、环境快照、编译资源、正确性/内存/竞争/同步检查和计时。入口见[快速开始](setup/README.md)，最新证据见[收尾报告](https://github.com/ZhengWG/GPU_Kernels_Learning/blob/f850257f6b100241d1d9c6bda51bfcc00ace21a6/results/h20-2026-10-23-completion/README.md)。
 
 | 范围 | 当前 GPU 状态 |
 | --- | --- |

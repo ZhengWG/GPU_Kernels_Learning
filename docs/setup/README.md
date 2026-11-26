@@ -2,7 +2,7 @@
 
 状态：2026-10-22 已在实际 H20 容器完成编译、Python 调用、正确性、计时及内存检查；全新主机安装流程仍待验证。
 
-Mac 可作为编辑与远程连接端；以下命令在 Linux NVIDIA GPU 容器中运行。已测软件为 Python 3.12.3、PyTorch 2.14.1+cu130、CUDA Toolkit 13.0.48、GCC 13.3.0、驱动 570.124.06、pytest 9.1.1，GPU 编译目标为 sm_90。完整查询结果见[环境快照](../../results/h20-2026-10-22/environment.json)，主机编译器见[CMake 记录](../../results/h20-2026-10-22/build-vector.txt)。
+Mac 可作为编辑与远程连接端；以下命令在 Linux NVIDIA GPU 容器中运行。已测软件为 Python 3.12.3、PyTorch 2.14.1+cu130、CUDA Toolkit 13.0.48、GCC 13.3.0、驱动 570.124.06、pytest 9.1.1，GPU 编译目标为 sm_90。完整查询结果见[环境快照](https://github.com/ZhengWG/GPU_Kernels_Learning/blob/f850257f6b100241d1d9c6bda51bfcc00ace21a6/results/h20-2026-10-22/environment.json)，主机编译器见[CMake 记录](https://github.com/ZhengWG/GPU_Kernels_Learning/blob/f850257f6b100241d1d9c6bda51bfcc00ace21a6/results/h20-2026-10-22/build-vector.txt)。
 
 ## 最短运行路径
 
@@ -25,7 +25,7 @@ DeepGEMM 与 FlashAttention-3 使用[单独的固定版本构建目录](../../en
 
 ## 本次容器与复现边界
 
-参考镜像标签为 `sglang/deepep-base:2d840b26-20261008145719`，实际镜像摘要为 `sha256:3d76f74bb16d0b385530c59dc3a757c2df01b31021f60f270d90726cc541bd65`。镜像来自本次可用的集群环境，不是课程长期推荐镜像；完整仓库地址和执行记录见[本次运行](../../results/h20-2026-10-22/README.md)。镜像已经预装上述组件，本次没有验证从空白系统重新安装所有依赖。
+参考镜像标签为 `sglang/deepep-base:2d840b26-20261008145719`，实际镜像摘要为 `sha256:3d76f74bb16d0b385530c59dc3a757c2df01b31021f60f270d90726cc541bd65`。镜像来自本次可用的集群环境，不是课程长期推荐镜像；完整仓库地址和执行记录见[本次运行](https://github.com/ZhengWG/GPU_Kernels_Learning/blob/f850257f6b100241d1d9c6bda51bfcc00ace21a6/results/h20-2026-10-22/README.md)。镜像已经预装上述组件，本次没有验证从空白系统重新安装所有依赖。
 
 调试 Pod 仅绑定一张空闲 H20，借卡模式不消耗调度器 GPU 配额，因此设备实测占用与调度账面分开核对。容器内 `nvidia-smi` 可以显示整机设备；实验使用的卡由 CUDA_VISIBLE_DEVICES 和设备 UUID 确定。结束后删除本次创建的 Model 和 ModelDeployStrategy，不能删除参考 Pod 或其他任务。
 

@@ -30,7 +30,7 @@ Split-K 限定一组 GEMM、2..64 份，按 `floor(K*s/splits)` 划分 K，因�
 
 ## H20 测量
 
-单位 µs；与其他实验相同的 CUDA Graph 预热和 7 轮计时，输出预分配，TF32 关闭。完整样本见[原始 JSON](../../../results/h20-2026-10-23/gemm-scheduling.json)。
+单位 µs；与其他实验相同的 CUDA Graph 预热和 7 轮计时，输出预分配，TF32 关闭。完整样本见[原始 JSON](https://github.com/ZhengWG/GPU_Kernels_Learning/blob/f850257f6b100241d1d9c6bda51bfcc00ace21a6/results/h20-2026-10-23/gemm-scheduling.json)。
 
 | M,N,K / 输入组 | 普通 grouped | persistent 78 CTA | persistent + swizzle | split-K 16 | PyTorch mm 循环 |
 | --- | --- | --- | --- | --- | --- |

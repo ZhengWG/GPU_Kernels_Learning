@@ -1,9 +1,9 @@
-"""Validate pinned case-study links offline; optionally verify local checkouts."""
+"""Validate pinned upstream case-study links and optionally verify local checkouts."""
 import argparse
 import hashlib
 import json
-from pathlib import Path
 import re
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -27,6 +27,8 @@ def main():
     pattern = r'https://github.com/([^/]+/[^/]+)/blob/([^/]+)/([^\s)#]+)(?:#L(\d+))?'
     for page in (ROOT/'case_studies').rglob('*.md'):
         for name,commit,path,line in re.findall(pattern,page.read_text()):
+            if name.lower() == 'zhengwg/gpu_kernels_learning' and path.startswith('results/'):
+                continue
             repo = index[name.lower()]
             if commit != repo['commit'] or path not in {f['path'] for f in repo['files']}:
                 raise ValueError(f'unrecorded version/path in {page}: {name}/{commit}/{path}')

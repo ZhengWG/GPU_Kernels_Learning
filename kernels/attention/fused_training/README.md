@@ -1,6 +1,6 @@
 # 不保存 P 的 Attention 前向与反向
 
-H20 已验证 FP32/FP16/BF16、GQA、右下对齐 causal、正 stride 非连续输入和 GPU Philox dropout。**减少中间存储会增加重算；这里的教学实现比保存 P 的上一版更慢。** 正确性、计时与存储量见[本批原始数据](../../../results/h20-2026-10-23-completion/attention-fused.json)。
+H20 已验证 FP32/FP16/BF16、GQA、右下对齐 causal、正 stride 非连续输入和 GPU Philox dropout。**减少中间存储会增加重算；这里的教学实现比保存 P 的上一版更慢。** 正确性、计时与存储量见[本批原始数据](https://github.com/ZhengWG/GPU_Kernels_Learning/blob/f850257f6b100241d1d9c6bda51bfcc00ace21a6/results/h20-2026-10-23-completion/attention-fused.json)。
 
 ## 保存什么，重算什么
 

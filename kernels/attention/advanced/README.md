@@ -1,6 +1,6 @@
 # 进阶 Attention：反向、dropout 与真实 KV 地址
 
-状态：2026-10-23 在 H20 上通过 36 个 GPU 测试、memcheck、racecheck、synccheck，并保存[原始计时](../../../results/h20-2026-10-23/attention-advanced.json)。本实验使用 FP32，侧重能逐项验证的索引与公式。
+状态：2026-10-23 在 H20 上通过 36 个 GPU 测试、memcheck、racecheck、synccheck，并保存[原始计时](https://github.com/ZhengWG/GPU_Kernels_Learning/blob/f850257f6b100241d1d9c6bda51bfcc00ace21a6/results/h20-2026-10-23/attention-advanced.json)。本实验使用 FP32，侧重能逐项验证的索引与公式。
 
 先试[离线交互演示](interactive/index.html)：用浏览器打开文件，逐片查看 m/l/u、屏蔽键、逆序合并及巨大公共分数的 3+1 回归；无需 Python 或 GPU。JavaScript 数学核对覆盖 256 种分片形状，浏览器已手动验证预设、全屏蔽、非法输入与合并结果。它不输出性能成绩。
 

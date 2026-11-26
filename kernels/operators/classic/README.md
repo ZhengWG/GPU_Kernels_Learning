@@ -44,7 +44,7 @@ python3 -m kernels.operators.classic.benchmark --output results/local/classic.js
 
 ## H20 的代表性结果
 
-7 轮中位数，单位微秒；全部输入、版本和样本见 [classic.json](../../../results/h20-2026-10-22/classic.json)。
+7 轮中位数，单位微秒；全部输入、版本和样本见 [classic.json](https://github.com/ZhengWG/GPU_Kernels_Learning/blob/f850257f6b100241d1d9c6bda51bfcc00ace21a6/results/h20-2026-10-22/classic.json)。
 
 | 算子与输入 | 教学版本 | 对照版本 | 时间 |
 | --- | --- | --- | --- |
@@ -60,4 +60,4 @@ python3 -m kernels.operators.classic.benchmark --output results/local/classic.js
 
 共享块加一列在本次转置输入上有明显收益；求和接近 PyTorch，而 Softmax 和中等行宽 RMSNorm 更慢，说明融合或手写代码不保证胜过成熟实现。LayerNorm、RMSNorm 同时保留 functional、native out 或显式组合基线，不能把“胜过多 kernel 组合”写成“胜过最佳融合库”。INT8 量化目前保存自身计时和独立正确性检查，未提供优化库对照或量化 GEMM 的端到端结论。
 
-计时中输入固定、CUDA Graph 捕获发生在计时之前；functional PyTorch 的输出由图内存池预留，显式组合基线使用预分配缓冲。所有版本排除 Python 提交、编译和分配。小于 L2 的数据会被反复访问，时间不等于冷缓存或完整算子端到端延迟。完整条件见[实测记录](../../../results/h20-2026-10-22/README.md)。
+计时中输入固定、CUDA Graph 捕获发生在计时之前；functional PyTorch 的输出由图内存池预留，显式组合基线使用预分配缓冲。所有版本排除 Python 提交、编译和分配。小于 L2 的数据会被反复访问，时间不等于冷缓存或完整算子端到端延迟。完整条件见[实测记录](https://github.com/ZhengWG/GPU_Kernels_Learning/blob/f850257f6b100241d1d9c6bda51bfcc00ace21a6/results/h20-2026-10-22/README.md)。

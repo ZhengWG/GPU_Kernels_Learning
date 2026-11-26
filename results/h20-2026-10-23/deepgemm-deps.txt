@@ -1,61 +1,0 @@
-Get:1 http://mirrors.cloud.aliyuncs.com/ubuntu noble InRelease [256 kB]
-Get:2 http://mirrors.cloud.aliyuncs.com/ubuntu noble-updates InRelease [126 kB]
-Get:3 http://mirrors.cloud.aliyuncs.com/ubuntu noble-backports InRelease [126 kB]
-Get:4 http://mirrors.cloud.aliyuncs.com/ubuntu noble-security InRelease [126 kB]
-Get:6 http://mirrors.cloud.aliyuncs.com/ubuntu noble/universe amd64 Packages [19.3 MB]
-Get:5 http://developer.download.nvidia.cn/devtools/repos/ubuntu2004/amd64  InRelease [1,379 B]
-Get:7 http://mirrors.cloud.aliyuncs.com/ubuntu noble/multiverse amd64 Packages [331 kB]
-Get:8 http://mirrors.cloud.aliyuncs.com/ubuntu noble/restricted amd64 Packages [117 kB]
-Get:9 http://mirrors.cloud.aliyuncs.com/ubuntu noble/main amd64 Packages [1,808 kB]
-Get:10 http://mirrors.cloud.aliyuncs.com/ubuntu noble-updates/universe amd64 Packages [2,171 kB]
-Get:11 http://mirrors.cloud.aliyuncs.com/ubuntu noble-updates/restricted amd64 Packages [2,231 kB]
-Get:12 http://mirrors.cloud.aliyuncs.com/ubuntu noble-updates/main amd64 Packages [1,733 kB]
-Get:13 http://mirrors.cloud.aliyuncs.com/ubuntu noble-updates/multiverse amd64 Packages [61.7 kB]
-Get:14 http://mirrors.cloud.aliyuncs.com/ubuntu noble-backports/universe amd64 Packages [36.0 kB]
-Get:15 http://mirrors.cloud.aliyuncs.com/ubuntu noble-backports/main amd64 Packages [49.0 kB]
-Get:16 http://mirrors.cloud.aliyuncs.com/ubuntu noble-backports/multiverse amd64 Packages [669 B]
-Get:17 http://mirrors.cloud.aliyuncs.com/ubuntu noble-security/main amd64 Packages [1,411 kB]
-Get:18 http://mirrors.cloud.aliyuncs.com/ubuntu noble-security/restricted amd64 Packages [2,122 kB]
-Get:19 http://mirrors.cloud.aliyuncs.com/ubuntu noble-security/universe amd64 Packages [1,549 kB]
-Get:20 http://mirrors.cloud.aliyuncs.com/ubuntu noble-security/multiverse amd64 Packages [55.6 kB]
-Get:21 http://developer.download.nvidia.cn/devtools/repos/ubuntu2004/amd64  Packages [21.6 kB]
-Fetched 33.6 MB in 1s (22.6 MB/s)
-Reading package lists...
-W: http://developer.download.nvidia.com/devtools/repos/ubuntu2004/amd64/InRelease: Key is stored in legacy trusted.gpg keyring (/etc/apt/trusted.gpg), see the DEPRECATION section in apt-key(8) for details.
-Reading package lists...
-Building dependency tree...
-Reading state information...
-The following packages were automatically installed and are no longer required:
-  gir1.2-girepository-2.0 gir1.2-glib-2.0 gir1.2-packagekitglib-1.0
-  libappstream5 libduktape207 libgirepository-1.0-1 libglib2.0-bin
-  libgstreamer1.0-0 libpackagekit-glib2-18 libpolkit-agent-1-0
-  libpolkit-gobject-1-0 libstemmer0d libxmlb2 libyaml-0-2 packagekit polkitd
-  python3-cffi-backend python3-dbus python3-distro python3-gi python3-httplib2
-  python3-lazr.uri python3-pkg-resources python3-pyparsing python3-six
-  python3-wadllib
-Use 'apt autoremove' to remove them.
-The following additional packages will be installed:
-  libelf-dev libzstd-dev
-The following NEW packages will be installed:
-  libdw-dev libelf-dev libzstd-dev
-0 upgraded, 3 newly installed, 0 to remove and 123 not upgraded.
-Need to get 772 kB of archives.
-After this operation, 3,443 kB of additional disk space will be used.
-Get:1 http://mirrors.cloud.aliyuncs.com/ubuntu noble-updates/main amd64 libzstd-dev amd64 1.5.5+dfsg2-2build1.1 [364 kB]
-Get:2 http://mirrors.cloud.aliyuncs.com/ubuntu noble-updates/main amd64 libelf-dev amd64 0.190-1.1ubuntu0.1 [68.5 kB]
-Get:3 http://mirrors.cloud.aliyuncs.com/ubuntu noble-updates/main amd64 libdw-dev amd64 0.190-1.1ubuntu0.1 [340 kB]
-Fetched 772 kB in 0s (7,124 kB/s)
-Selecting previously unselected package libzstd-dev:amd64.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 88690 files and directories currently installed.)
-Preparing to unpack .../libzstd-dev_1.5.5+dfsg2-2build1.1_amd64.deb ...
-Unpacking libzstd-dev:amd64 (1.5.5+dfsg2-2build1.1) ...
-Selecting previously unselected package libelf-dev:amd64.
-Preparing to unpack .../libelf-dev_0.190-1.1ubuntu0.1_amd64.deb ...
-Unpacking libelf-dev:amd64 (0.190-1.1ubuntu0.1) ...
-Selecting previously unselected package libdw-dev:amd64.
-Preparing to unpack .../libdw-dev_0.190-1.1ubuntu0.1_amd64.deb ...
-Unpacking libdw-dev:amd64 (0.190-1.1ubuntu0.1) ...
-Setting up libzstd-dev:amd64 (1.5.5+dfsg2-2build1.1) ...
-Setting up libelf-dev:amd64 (0.190-1.1ubuntu0.1) ...
-Setting up libdw-dev:amd64 (0.190-1.1ubuntu0.1) ...
-Processing triggers for man-db (2.12.0-4build2) ...

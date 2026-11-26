@@ -2,7 +2,7 @@
 
 状态：2026-10-23 已从 [sources.json](../../case_studies/sources.json) 指定的 commit 构建 DeepGEMM 和 FlashAttention-3，运行 H20 正确性、memcheck 与计时。结果见[报告](../../case_studies/h20-reproduction.md)。本目录不代表已验证从空白操作系统安装 CUDA/PyTorch。
 
-基础环境沿用[环境快照](../../results/h20-2026-10-23/environment.json)。需要 GCC 13.3/C++20 `<format>`、CUDA 13.0.48、PyTorch 2.14.1+cu130、pip、setuptools、wheel、packaging 与 ninja。DeepGEMM 首次构建缺少 `elfutils/libdwfl.h`；在本次独立容器通过 `apt-get update` 和 `apt-get install -y --no-install-recommends libdw-dev` 补齐，再构建成功，原始失败与修复日志均保留。
+基础环境沿用[环境快照](https://github.com/ZhengWG/GPU_Kernels_Learning/blob/f850257f6b100241d1d9c6bda51bfcc00ace21a6/results/h20-2026-10-23/environment.json)。需要 GCC 13.3/C++20 `<format>`、CUDA 13.0.48、PyTorch 2.14.1+cu130、pip、setuptools、wheel、packaging 与 ninja。DeepGEMM 首次构建缺少 `elfutils/libdwfl.h`；在本次独立容器通过 `apt-get update` 和 `apt-get install -y --no-install-recommends libdw-dev` 补齐，再构建成功，原始失败与修复日志均保留。
 
 ## 拉取与构建
 

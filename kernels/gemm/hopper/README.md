@@ -1,6 +1,6 @@
 # 独立教学版 TMA / WGMMA GEMM
 
-本节在 H20 直接执行 TMA 搬运与 WGMMA 矩阵计算，不依赖 CUTLASS、DeepGEMM 或其头文件。**TMA 版比同步搬运版快，代表性大输入仍慢于 PyTorch 库。** 原始结果见[计时数据](../../../results/h20-2026-10-23-completion/hopper.json)，指令证据见[inspection.json](../../../results/h20-2026-10-23-completion/instructions/inspection.json)。
+本节在 H20 直接执行 TMA 搬运与 WGMMA 矩阵计算，不依赖 CUTLASS、DeepGEMM 或其头文件。**TMA 版比同步搬运版快，代表性大输入仍慢于 PyTorch 库。** 原始结果见[计时数据](https://github.com/ZhengWG/GPU_Kernels_Learning/blob/f850257f6b100241d1d9c6bda51bfcc00ace21a6/results/h20-2026-10-23-completion/hopper.json)，指令证据见[inspection.json](https://github.com/ZhengWG/GPU_Kernels_Learning/blob/f850257f6b100241d1d9c6bda51bfcc00ace21a6/results/h20-2026-10-23-completion/instructions/inspection.json)。
 
 ## 一次只改变搬运方式
 

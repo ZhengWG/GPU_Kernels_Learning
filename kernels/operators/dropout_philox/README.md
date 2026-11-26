@@ -1,6 +1,6 @@
 # 可重算的 GPU dropout 随机数
 
-状态：H20 上 **24 个 GPU 测试通过**，memcheck、racecheck、synccheck 均为零错误。原始记录见 [checks](../../../results/h20-2026-10-23-completion/checks/)。本节验证随机序列与 mask 正确性，不声明吞吐收益。
+状态：H20 上 **24 个 GPU 测试通过**，memcheck、racecheck、synccheck 均为零错误。检查记录见[归档日志](https://github.com/ZhengWG/GPU_Kernels_Learning/tree/f850257f6b100241d1d9c6bda51bfcc00ace21a6/results/h20-2026-10-23-completion/checks)。本节验证随机序列与 mask 正确性，不声明吞吐收益。
 
 ## 为什么不用保存整张 mask
 

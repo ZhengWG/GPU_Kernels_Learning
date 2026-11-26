@@ -1,9 +1,0 @@
-{
-  "base_commit": "13a530b30d009b4bca90993bde7c1028d7e77c5f",
-  "source_sha256": {
-    "common/philox.cuh": "db81dbed7c4647a2199adda9e6a3218ee8165e3b1ff8ab3baccb16471b4c2b6d",
-    "kernels/operators/dropout_philox/run.py": "e12185ed1aef11732cf4fdeb9c22d1a2026e2b8a10fc0f406494c315a75ec159",
-    "kernels/operators/dropout_philox/random.cu": "049a42f42358a7d80b10933da36cfb3dece61ed2925a1a3dae734ecd43858814",
-    "kernels/operators/dropout_philox/test_random.py": "f6f17a0ba12c1f7e0a6458ca2280ec98d3a92788b058b10c20b8bbcd4cb60550"
-  }
-}

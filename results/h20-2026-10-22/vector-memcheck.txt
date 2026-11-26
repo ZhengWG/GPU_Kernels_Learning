@@ -1,3 +1,0 @@
-========= COMPUTE-SANITIZER
-vector_add: 1048583 elements including tail passed
-========= ERROR SUMMARY: 0 errors

@@ -36,7 +36,7 @@ FP32 对照禁用 TF32，FP16 对照禁用低精度归约，均输出 FP32；FP1
 
 ## H20 实测
 
-7 轮中位数，单位微秒；完整样本见 [gemm.json](../../../results/h20-2026-10-22/gemm.json)。
+7 轮中位数，单位微秒；完整样本见 [gemm.json](https://github.com/ZhengWG/GPU_Kernels_Learning/blob/f850257f6b100241d1d9c6bda51bfcc00ace21a6/results/h20-2026-10-22/gemm.json)。
 
 | 输入精度与 M×N×K | direct | shared | register | async | wmma | torch.mm |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -52,7 +52,7 @@ FP32 对照禁用 TF32，FP16 对照禁用低精度归约，均输出 FP32；FP1
 
 ## 编译资源与指令证据
 
-[ptxas 原始输出](../../../results/h20-2026-10-22/gemm-resources.txt)在相同 sm_90、O3 编译设置下给出：
+[ptxas 原始输出](https://github.com/ZhengWG/GPU_Kernels_Learning/blob/f850257f6b100241d1d9c6bda51bfcc00ace21a6/results/h20-2026-10-22/gemm-resources.txt)在相同 sm_90、O3 编译设置下给出：
 
 | 版本 | 寄存器/线程 | 静态共享内存 | spill |
 | --- | --- | --- | --- |
@@ -62,6 +62,6 @@ FP32 对照禁用 TF32，FP16 对照禁用低精度归约，均输出 FP32；FP1
 | async | 32 | 4 KiB | 0 |
 | wmma | 48 | 8 KiB | 0 |
 
-[静态指令摘要](../../../results/h20-2026-10-22/gemm-instructions.json)确认 async 含 LDGSTS，wmma 含 HMMA。它是反汇编中的静态指令位置计数，不是执行次数或吞吐量；正确性测试另行执行对应版本。
+[静态指令摘要](https://github.com/ZhengWG/GPU_Kernels_Learning/blob/f850257f6b100241d1d9c6bda51bfcc00ace21a6/results/h20-2026-10-22/gemm-instructions.json)确认 async 含 LDGSTS，wmma 含 HMMA。它是反汇编中的静态指令位置计数，不是执行次数或吞吐量；正确性测试另行执行对应版本。
 
 继续对照[资源预算](../../../docs/hardware/resource-budget.md)与[调度理论](../../../lessons/03-gemm/05-scheduling-and-output.md)。[高级调度](../scheduling/README.md)已提供 split-K、grouped/persistent 的实际 CUDA 实验；[DeepGEMM 复现](../../../case_studies/h20-reproduction.md)补充 H20 的 TMA/WGMMA 上游执行证据，区别于本目录的 WMMA/cp.async 教学实现。
